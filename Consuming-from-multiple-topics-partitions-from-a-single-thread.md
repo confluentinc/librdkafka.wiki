@@ -39,6 +39,8 @@ from all topics+partitions+ re-routed to this queue.
     /* Consume message from queue */
     rkmessage = rd_kafka_consume_queue(rkqu, 1000);
     /* Handle message */
+    ...
+    rd_kafka_message_destroy(rkmessage);
   }
 ````
 
