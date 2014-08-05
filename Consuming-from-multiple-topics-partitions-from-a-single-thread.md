@@ -48,6 +48,12 @@ To stop consuming a topic+partition use the standard `rd_kafka_consume_stop()` i
 rd_kafka_consume_stop(rkt, partition);
 ````
 
+### Destroy queue
+When all consumers using a queue have been stopped the queue itself may be destroyed.
+````
+rd_kafka_queue_destroy()
+````
+
 
 ## Ordering
 Message ordering is guaranteed within a topic+partition that is re-routed to the queue, but there is
