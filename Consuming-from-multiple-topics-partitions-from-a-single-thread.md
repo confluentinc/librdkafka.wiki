@@ -53,7 +53,7 @@ rd_kafka_consume_stop(rkt, partition);
 ### Destroy queue
 When all consumers using a queue have been stopped the queue itself may be destroyed.
 ````
-rd_kafka_queue_destroy()
+rd_kafka_queue_destroy(rkqu)
 ````
 
 
