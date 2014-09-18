@@ -1,4 +1,3 @@
-
 librdkafka currently supports two consumer offset management methods:
 * local file based offsets (default)
 * broker based offsets
@@ -34,5 +33,6 @@ The OffsetCommit API was added to Apache Kafka 0.8.1 and thus require you to run
 With this method offsets are written to the Kafka cluster through the Kafka protocol.
 This is not to be confused with Zookeeper based offsets which the official scala Kafka clients use, but word on the street is that these clients will move over to broker based offsets.
 
+The consumer group id should be configured using the `group.id` configuration property.
 No additional configuration is required for this method.
  
