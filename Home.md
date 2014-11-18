@@ -1,3 +1,6 @@
-Welcome to the librdkafka wiki!
+This page outlines some common and special usages of librdkafka.
 
-Please see the pages listed to the right.
+* [Consumer offset management](Consumer-offset-management) in librdkafka
+* [How to implement a sync producer](Sync-producer)
+* [Consuming from multiple topics+partitions from a single thread](Consuming-from-multiple-topics-partitions-from-a-single-thread)
+* [Proper termination sequence](Proper-termination-sequence)
