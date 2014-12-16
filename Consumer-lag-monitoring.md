@@ -24,9 +24,9 @@ Example JSON excerpt for topic `test` partition 0 with a current lag of 238952 m
 .....
           "fetch_state": "active",
           "query_offset": -2,
-          "next_offset": ,342044334
+          "next_offset": 342044334, <==== NEXT MESSAGE TO BE FETCHED FROM BROKER
           "app_offset": 0,
-          "stored_offset": 342044333,
+          "stored_offset": 342044333, <==== MOST RECENTLY STORED/HANDLED MESSAGE OFFSET
 .....
           "lo_offset": 24290101,   <==== BROKER'S OLDEST MESSAGE (OFFSET) FOR PARTITION
           "hi_offset": 342283286,  <==== BROKER'S MOST RECENT MESSAGE FOR PARTITION
