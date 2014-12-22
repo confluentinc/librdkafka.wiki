@@ -4,6 +4,7 @@ It simply tells librdkafka to decommission the provided instance but it will tak
 cleanly closing network connections, terminating internal threads, etc.
 
 
+The proper termination sequence is:
 ````
      /* 1) Make sure all outstanding requests are transmitted and handled. */
      while (rd_kafka_outq_len(rk) > 0)
