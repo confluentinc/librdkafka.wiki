@@ -15,12 +15,6 @@ Also see [Deploying SSL for Kafka](https://cwiki.apache.org/confluence/display/K
 * Reconfigure and rebuild librdkafka (`./configure --reconfigure && make`). Verify that WITH_SSL is set to 1 in `config.h`
 * Create a convenient ssl directory where you execute the commands to create certificates and keys.
 * All key and keystore passwords are `abcdefgh`. See `gen-ssl.certs.sh` for how to change this.
-* Set the following environment variables:
-````
-CN_ROOT="the_CA_cert_root_common-name(CN)"
-# For each host, let CN be the hostname:
-CN="myhost1"
-````
 
 There is a script in librdkafka's `tests/` directory called `gen-ssl-certs.sh` that automates
 the certificate and key generation steps outlined in the above link. It will be used throughout this HOWTO so make sure the script is in your `$PATH` (or equivalent).
@@ -30,7 +24,7 @@ the certificate and key generation steps outlined in the above link. It will be 
 
 If you dont have a proper CA certificate you can generate your own for testing.
 
-`tests/gen-ssl-certs.sh ca ca-cert $CN_ROOT`
+`tests/gen-ssl-certs.sh ca ca-cert <the_ca_CN>`
 
 
 ## Create broker keystore
