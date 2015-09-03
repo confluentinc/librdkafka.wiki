@@ -29,21 +29,21 @@ If you dont have a proper CA certificate you can generate your own for testing.
 
 ## Create broker keystore
 
-For each broker (let broker hostname be `$BROKER`), do:
+For each broker (let `$BROKER` be broker hostname), do:
 
 `gen-ssl-certs.sh -k server ca-cert broker_${BROKER}_ ${BROKER}`
 
 
 ## Create client keys
 
-This is only needed if you want to authenticate clients ont he broker.
+This is only needed if you want to authenticate clients on the broker.
 
 ### Create standard client keys (for librdkafka, et.al.)
 
 The generated keys are standard OpenSSL PEM keys usable by librdkafka and any
 OpenSSL based client (and probably others as well).
 
-For each client (let client name be `$CLIENT`), do:
+For each client (let `$CLIENT` be client name), do:
 
 `gen-ssl-certs.sh client ca-cert client_${CLIENT}_ ${CLIENT}`
 
@@ -52,7 +52,7 @@ For each client (let client name be `$CLIENT`), do:
 
 This is only needed if you want to use the official Java clients that uses a Java keystore instead of standard PEM keys.
 
-For each client (let client name be `$CLIENT`), do:
+For each client (let `$CLIENT` be client name), do:
 
 `tests/gen-ssl-certs.sh -k client ca-cert client_${CLIENT}_ ${CLIENT}`
 
