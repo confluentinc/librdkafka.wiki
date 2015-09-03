@@ -6,4 +6,5 @@ This page outlines some common and special usages of librdkafka.
 * [Consuming from multiple topics+partitions from a single thread](Consuming-from-multiple-topics-partitions-from-a-single-thread)
 * [Proper termination sequence](Proper-termination-sequence)
 * [How to decrease message latency](How-to-decrease-message-latency)
+* [Using SSL with librdkafka](https://github.com/edenhill/librdkafka/wiki/Using-SSL-with-librdkafka)
 
