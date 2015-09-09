@@ -1,6 +1,6 @@
 librdkafka currently supports two consumer offset management methods:
 * local file based offsets (default)
-* broker based offsets
+* broker based offsets (not expected to work before kafka 0.9 is released and it is fixed in librdkafka)
 
 # Enabling offset management
 
