@@ -2,6 +2,9 @@
 
 Initial SSL support in librdkafka has been committed and pushed to the [dev](https://github.com/edenhill/librdkafka/tree/dev) branch.
 
+The SSL support in librdkafka is completely configuration based, no new APIs are introduced,
+this means that any existing applications dynamically linked with librdkafka will get automatic SSL support by upgrading only the library.
+
 This page serves as a simple HOWTO guide.
 
 Also see [Deploying SSL for Kafka](https://cwiki.apache.org/confluence/display/KAFKA/Deploying+SSL+for+Kafka)
