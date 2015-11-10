@@ -7,4 +7,5 @@ This page outlines some common and special usages of librdkafka.
 * [Proper termination sequence](Proper-termination-sequence)
 * [How to decrease message latency](How-to-decrease-message-latency)
 * [Using SSL with librdkafka](https://github.com/edenhill/librdkafka/wiki/Using-SSL-with-librdkafka)
+* [Error handling](Error-handling)
 
