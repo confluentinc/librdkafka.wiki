@@ -1,4 +1,4 @@
-# Scope
+# Scope  (WIP - NOT FINISHED, read something else)
 
 This short tutorial outlines the steps required to:
  1. Set up a simple Kerberos key distribution center (KDC)
