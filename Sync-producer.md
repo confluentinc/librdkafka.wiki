@@ -50,6 +50,8 @@ void my_init_code (void) {
         rd_kafka_conf_set_dr_cb(rk_conf, sync_produce_dr_cb);
         /* Minimize wait-for-larger-batch delay (since there will be no batching) */
         rd_kafka_conf_set(rk_conf, "queue.buffering.max.ms", "1", errstr, sizeof(errstr));
+        /* Minimize wait-for-socket delay (otherwise you will lose 100ms per message instead just the RTT) */
+        rd_kafka_conf_set(rk_conf, "socket.blocking.max.ms", "1", errstr, sizeof(errstr));
 
         rk = rd_kafka_new(RD_KAFKA_PRODUCER, rk_conf, errstr, sizeof(errstr));
         if (!rk)
