@@ -1,5 +1,7 @@
 *Note: This guide assumes you have a Debian/Ubuntu system, other OS and distributions will have the same packages but names and paths may be different.*
 
+*Note: librdkafka must be built with SASL support (which is enabled by default if libsasl2-dev is installed at buildtime). You can query librdkafka for enabled feattures by getting the `builtin.features` configuration property.
+
 
 #Overview
 
