@@ -52,7 +52,7 @@ Securely copy the /etc/security/keytabs/${CLIENT_NAME}.keytab file to the ${CLIE
 
 #5. Configure Kafka client on client host
 
-The configuration below listed below are standard librdkafka configuration properties (see [CONFIGURATION.md](https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md)), how these are actually set in a librdkafka based client depends on the application, for instance [kafkacat](https://github.com/edenhill/kafkacat) uses `-X <prop>=<val>` command line arguments.
+The configuration listed below are standard librdkafka configuration properties (see [CONFIGURATION.md](https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md)), how these are actually set in a librdkafka based client depends on the application, for instance [kafkacat](https://github.com/edenhill/kafkacat) uses `-X <prop>=<val>` command line arguments.
 
 ````
 # Use SASL plaintext
