@@ -1,3 +1,6 @@
+**NOTE**: This information relates to the legacy simple consumer. The new high-level KafkaConsumer automatically provides a single queue polling point for all assigned partitions
+
+
 ## The problem
 The standard consumer interface serves messages from one topic+partition (toppar) with one call
 to `rd_kafka_consume*()`.
