@@ -11,3 +11,4 @@ This page outlines some common and special usages of librdkafka.
 * [Using SASL and Kerberos with librdkafka](https://github.com/edenhill/librdkafka/wiki/Using-SASL-with-librdkafka)
 * [Error handling](Error-handling)
 
+* [Language bindings development](Language-bindings-development) - for high-level language bindings on top of librdkafka
