@@ -1,5 +1,6 @@
 This page outlines some common and special usages of librdkafka.
 
+* **[FAQ](FAQ)**
 * [Consumer offset management](Consumer-offset-management)
 * [Consumer lag monitoring](Consumer-lag-monitoring)
 * [How to implement a sync producer](Sync-producer)
