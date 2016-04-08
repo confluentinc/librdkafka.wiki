@@ -36,3 +36,17 @@ It is thus better to design the application to use asynchronous sends and use th
 
 If you still think you need a sync producer, see [How to implement a sync producer](Sync-producer)
 
+
+### 2. How do I get the offset of a produced message?
+Make sure you use a delivery callback and set the `produce.offset.report` topic configuration property to `true`, this comes at a very minimal performance cost.
+
+
+
+## General
+
+### 1. Is it thread-safe?
+Yes, librdkafka is completely thread-safe (unless otherwise noted in the API documentation).
+Any API, short of the destructor functions, may be called at any time from any thread.
+The common restrictions of object destruction still applies (e.g., you must not call `rd_kafka_destroy()` while another thread is calling `rd_kafka_poll()` or similar).
+
+ 
