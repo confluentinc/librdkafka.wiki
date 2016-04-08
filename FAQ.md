@@ -3,31 +3,31 @@
 
 ## Consumer
 
-### 1. Are balanced consumer groups supported?
+### Are balanced consumer groups supported?
 Yes, broker based balanced consumer groups are supported and requires Apache Kafka broker version >= 0.9.
 
  * **C**: `rd_kafka_subscribe()` et.al
  * **C++**: `KafkaConsumer` class.
 
-### 2. What is a simple consumer?
+### What is a simple consumer?
 The `Consumer` class is the **legacy simple consumer** that works with any broker >= 0.8, it does not feature any consumer group support but allows full flexibility in regards to partitions to consume and their offsets.
 
  * **C**: `rd_kafka_consume_start()` et.al.
  * **C++**: `Consumer` class
 
-### 3. What is a high-level balanced consumer?
+### What is a high-level balanced consumer?
 The `KafkaConsumer` class is the new high-level balanced consumer which requires broker version >= 0.9, the subscribed topics and partitions are assigned to the memmbers in a consumer group so that only one consumer may consume messages from a single partition at any time.
 
  * **C**: `rd_kafka_subscribe()`, `rd_kafka_assign()`, et.al.
  * **C++**: `KafkaConsumer` class
 
-### 4. Why am I not seeing any messages?
+### Why am I not seeing any messages?
 If there are no stored offsets for a partition (and group in case of the KafkaConsumer) the consumer will default its starting offset to the topic configuration setting `auto.offset.reset` which defaults to `latest` - that is, it will start consuming at the current end of a partition.
 
 If you are using the KafkaConsumer you probably do not have a per-topic configuration object but should use the default topic config, see `default_topic_conf`.
 
 
-### 5. How do I set topic configuration properties with the KafkaConsumer?
+### How do I set topic configuration properties with the KafkaConsumer?
 
 Since you dont need to create any topic objects when using KafkaConsumer you might wonder how to set topic configuration.
 The `default_topic_conf` configuration property solves this, it takes a topic configuration object and applies it to all internally created topics as their default configuration.
@@ -39,7 +39,7 @@ If you need special configuration for a sub-set of your topics you will need to 
 
 ## Producer
 
-### 1. Why is there no sync produce() interface?
+### Why is there no sync produce() interface?
 Because synchronous producing is a performance killer and scales very poorly, it is effectively bound by network and broker latency. If the round-trip to produce a message is 2ms the maximum achievable rate is 500 messages per second.
 In scenarios where the broker or network is getting slower for whatever reason this rate decreases even more, possibly causing backpressure in the application affecting the upstream data source.
 
@@ -48,14 +48,14 @@ It is thus better to design the application to use asynchronous sends and use th
 If you still think you need a sync producer, see [How to implement a sync producer](Sync-producer)
 
 
-### 2. How do I get the offset of a produced message?
+### How do I get the offset of a produced message?
 Make sure you use a delivery callback and set the `produce.offset.report` topic configuration property to `true`, this comes at a very minimal performance cost.
 
 
 
 ## General
 
-### 1. Is it thread-safe?
+### Is the library thread-safe?
 Yes, librdkafka is completely thread-safe (unless otherwise noted in the API documentation).
 Any API, short of the destructor functions, may be called at any time from any thread.
 The common restrictions of object destruction still applies (e.g., you must not call `rd_kafka_destroy()` while another thread is calling `rd_kafka_poll()` or similar).
