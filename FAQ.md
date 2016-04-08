@@ -61,3 +61,14 @@ Any API, short of the destructor functions, may be called at any time from any t
 The common restrictions of object destruction still applies (e.g., you must not call `rd_kafka_destroy()` while another thread is calling `rd_kafka_poll()` or similar).
 
  
+### Should I use the C or C++ interface?
+
+That is up to you, the library itself is implemented in C and the C++ interface is a thin layer on top of the C code.
+The C++ interface may lag behind the C interface functionally (but usually not by far).
+
+
+### What version should I use?
+
+For production use: use latest official release (currently [0.8.6](https://github.com/edenhill/librdkafka/releases/tag/0.8.6))
+
+For testing and development use: use latest master branch
