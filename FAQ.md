@@ -26,6 +26,15 @@ If there are no stored offsets for a partition (and group in case of the KafkaCo
 
 If you are using the KafkaConsumer you probably do not have a per-topic configuration object but should use the default topic config, see `default_topic_conf`.
 
+
+### 5. How do I set topic configuration properties with the KafkaConsumer?
+
+Since you dont need to create any topic objects when using KafkaConsumer you might wonder how to set topic configuration.
+The `default_topic_conf` configuration property solves this, it takes a topic configuration object and applies it to all internally created topics as their default configuration.
+
+If you need special configuration for a sub-set of your topics you will need to create them prior to calling subscribe() or assign() and pass their explicit configuration objects at topic creation time.
+
+
  
 
 ## Producer
