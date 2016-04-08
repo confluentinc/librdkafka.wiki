@@ -22,7 +22,9 @@ The `KafkaConsumer` class is the new high-level balanced consumer which requires
  * **C++**: `KafkaConsumer` class
 
 ### 4. Why am I not seeing any messages?
-If there are no stored offsets for a partition (and group in case of the KafkaConsumer) the consumer will default its starting offset to the topic configuration setting ´auto.offset.reset` which defaults to `latest` - that is, it will start consuming at the current end of a partition.
+If there are no stored offsets for a partition (and group in case of the KafkaConsumer) the consumer will default its starting offset to the topic configuration setting `auto.offset.reset` which defaults to `latest` - that is, it will start consuming at the current end of a partition.
+
+If you are using the KafkaConsumer you probably do not have a per-topic configuration object but should use the default topic config, see `default_topic_conf`.
 
  
 
