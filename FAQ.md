@@ -3,35 +3,36 @@
 
 ## Consumer
 
-1. Are balanced consumer groups supported?
+### 1. Are balanced consumer groups supported?
 Yes, broker based balanced consumer groups are supported and requires Apache Kafka broker version >= 0.9.
 
  * **C**: `rd_kafka_subscribe()` et.al
  * **C++**: `KafkaConsumer` class.
 
-2. What is a simple consumer?
+### 2. What is a simple consumer?
 The `Consumer` class is the **legacy simple consumer** that works with any broker >= 0.8, it does not feature any consumer group support but allows full flexibility in regards to partitions to consume and their offsets.
 
  * **C**: `rd_kafka_consume_start()` et.al.
  * **C++**: `Consumer` class
 
-3. What is a high-level balanced consumer?
+### 3. What is a high-level balanced consumer?
 The `KafkaConsumer` class is the new high-level balanced consumer which requires broker version >= 0.9, the subscribed topics and partitions are assigned to the memmbers in a consumer group so that only one consumer may consume messages from a single partition at any time.
 
  * **C**: `rd_kafka_subscribe()`, `rd_kafka_assign()`, et.al.
  * **C++**: `KafkaConsumer` class
 
-4. Why am I not seeing any messages?
+### 4. Why am I not seeing any messages?
 If there are no stored offsets for a partition (and group in case of the KafkaConsumer) the consumer will default its starting offset to the topic configuration setting ´auto.offset.reset` which defaults to `latest` - that is, it will start consuming at the current end of a partition.
 
  
 
 ## Producer
 
-1. Why is there no sync produce() interface?
+### 1. Why is there no sync produce() interface?
 Because synchronous producing is a performance killer and scales very poorly, it is effectively bound by network and broker latency. If the round-trip to produce a message is 2ms the maximum achievable rate is 500 messages per second.
 In scenarios where the broker or network is getting slower for whatever reason this rate decreases even more, possibly causing backpressure in the application affecting the upstream data source.
 
 It is thus better to design the application to use asynchronous sends and use the delivery report callback to take action when the message is finally delivered or fails permanently.
 
 If you still think you need a sync producer, see [How to implement a sync producer](Sync-producer)
+
