@@ -72,3 +72,8 @@ The C++ interface may lag behind the C interface functionally (but usually not b
 For production use: use latest official release (currently [0.8.6](https://github.com/edenhill/librdkafka/releases/tag/0.8.6))
 
 For testing and development use: use latest master branch
+
+
+### How do I properly terminate my Producer or Consumer without loosing messages?
+
+This is covered in [Proper ermination sequence](Proper-termination-sequence)
