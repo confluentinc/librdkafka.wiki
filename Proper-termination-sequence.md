@@ -1,10 +1,32 @@
 # Proper termination sequence
-librdkafka is asynchronous in its nature and this is also true for the `rd_kafka_destroy()` call.
+librdkafka is asynchronous in its nature and performs most operation in its background threads.
 It simply tells librdkafka to decommission the provided instance but it will take some time in doing so;
 cleanly closing network connections, terminating internal threads, etc.
 
 
-The proper termination sequence is:
+## High-level KafkaConsumer
+
+Proper termination sequence for the high-level KafkaConsumer is:
+````
+     /* 1) Close the consumer, committing final offsets, etc. */
+     rd_kafka_consumer_close(rk);
+
+     /* 2) Destroy handle object */
+     rd_kafka_destroy(rk);
+````
+
+**NOTE**: There is no need to unsubscribe prior to calling consumer close()
+
+**NOTE**: Any topic objects created must be destroyed prior to rd_kafka_destroy()
+
+Effects of not doing the above, for:
+ * 1) Final offsets are not committed.
+ * 2) librdkafka will continue to operate on the handles. Actual memory leaks.
+
+
+## Producers and simple legacy Consumers
+
+The proper termination sequence for Producers and simple legacy consumers sequence is:
 ````
      /* 1) Make sure all outstanding requests are transmitted and handled. */
      while (rd_kafka_outq_len(rk) > 0)
@@ -14,6 +36,7 @@ The proper termination sequence is:
      rd_kafka_topic_destroy(rkt);
      rd_kafka_destroy(rk);
 
+     /* NOTE: This is only needed for librdkafka versions < 0.9, since 0.9 the rd_kafka_destroy() call is blocking. */
      /* 3) Wait for ALL rdkafka handles to decommission, this is typically done at the very end of an application. */
      rd_kafka_wait_destroyed();
 ````
@@ -21,7 +44,7 @@ The proper termination sequence is:
 Effects of not doing the above, for:
  * 1) Outstanding produce or offsetCommit requests may be dropped
  * 2) librdkafka will continue to operate on the handles. Actual memory leaks.
- * 3) Cosmetic memory leaks reported by memory profilers (e.g., valgrind)
+ * 3) Only versions < 0.9: Cosmetic memory leaks reported by memory profilers (e.g., valgrind)
 
 
 ## Speeding up termination
