@@ -7,6 +7,8 @@ To alleviate this situation librdkafka adds three new configuration properties:
  * `broker.version.fallback=X.Y.Z.N` - if the API version request fails (if `api.version.request=true`) or API version requests are disabled (`api.version.request=false`) then this tells librdkafka what version the broker is running and adapts its feature set accordingly.
  * `api.version.fallback.ms=MS` - In the case where `api.version.request=true` and the API version request fails, this property dictates for how long librdkafka will use `broker.version.fallback` instead of `api.version.request=true`. After `MS` has passed the API version request will be sent on any new connections made for the broker in question. This allows upgrading the Kafka broker to a new version with extended feature set without needing to restart or reconfigure the client (given that `api.version.request=true`).
 
+*Note: These properties applies per broker.*
+
 The API version query is currently disabled by default (`api.version.request=false`) in librdkafka (as of May 2016) due to the afforementioned bug in broker version 0.9.0.0 & 0.9.0.1.
 
 Depending on what broker version you are using, please configure your librdkafka based client as follows:
