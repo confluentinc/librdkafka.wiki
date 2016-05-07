@@ -55,6 +55,11 @@ Make sure you use a delivery callback and set the `produce.offset.report` topic 
 
 ## General
 
+### Is librdkafka compatible with my broker version?
+
+Yes, it is. But you need to read this: [Broker-version-compatibility](Broker-version-compatibility)
+
+
 ### Is the library thread-safe?
 Yes, librdkafka is completely thread-safe (unless otherwise noted in the API documentation).
 Any API, short of the destructor functions, may be called at any time from any thread.
