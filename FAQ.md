@@ -57,7 +57,7 @@ Make sure you use a delivery callback and set the `produce.offset.report` topic 
 
 ### Is librdkafka compatible with my broker version?
 
-Yes, it is. But you need to read this: [Broker-version-compatibility](Broker-version-compatibility)
+Yes, it is. But you need to read this: [Broker version compatibility](Broker-version-compatibility)
 
 
 ### Is the library thread-safe?
