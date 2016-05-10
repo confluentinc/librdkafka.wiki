@@ -11,6 +11,10 @@ To alleviate this situation librdkafka adds three new configuration properties:
 
 The API version query is currently disabled by default (`api.version.request=false`) in librdkafka (as of May 2016) due to the afforementioned bug in broker version 0.9.0.0 & 0.9.0.1.
 
+
+**NOTE**: As more users move to broker version >= 0.10.0.0 the default value of `api.version.request` will be changed to `true` in librdkafka. Please read future release notes to know when this happens since it will affect users of <0.10.0 brokers.
+
+
 Depending on what broker version you are using, please configure your librdkafka based client as follows:
 
 Broker version >= 0.10.0.0 (or trunk)
@@ -36,9 +40,6 @@ Broker versions 0.8.x.y
 api.version.request=false   # default, not need to set (yet)
 broker.version.fallback=0.8.x.y  (your exact 0.8... broker version)
 ```
-
-
-**NOTE**: As more users move to broker version >= 0.10.0.0 the default value of `api.version.request` will be changed to `true` in librdkafka. Please read future release notes to know when this happens since it will affect users of <0.10.0 brokers.
 
 
 
