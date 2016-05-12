@@ -18,3 +18,7 @@ To avoid hard-coding them to expose to your users, librdkafka now provides an AP
 
 You are free to reuse the librdkafka API and CONFIGURATION documentation in your project, but please do return any documentation improvements back to librdkafka (file a github pull request).
 
+## Community support
+
+You are welcome to direct your users to [librdkafka's Gitter chat room](http://gitter.im/edenhill/librdkafka) as long as you monitor the conversions in there to pick up questions specific to your bindings.
+But for the most part user questions are usually generic enough to apply to all librdkafka bindings.
