@@ -12,7 +12,7 @@ Also see [Deploying SSL for Kafka](https://cwiki.apache.org/confluence/display/K
 
 ## Prerequisites
 
-* Apache Kafka brokers: you will need a recent trunk (as of early September 2015 or later) checkout of Kafka. 
+* Apache Kafka brokers: version 0.9.0.0 or later.
 
 * Make sure the openssl and libssl-dev packages are installed.
 * Reconfigure and rebuild librdkafka (`./configure --reconfigure && make`). Verify that WITH_SSL is set to 1 in `config.h`
