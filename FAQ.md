@@ -81,7 +81,7 @@ For testing and development use: use latest master branch
 
 ### How do I properly terminate my Producer or Consumer without loosing messages?
 
-This is covered in [Proper ermination sequence](Proper-termination-sequence)
+This is covered in [Proper termination sequence](Proper-termination-sequence)
 
 
 ### Can librdkafka create, modify or delete topics?
