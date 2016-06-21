@@ -82,3 +82,10 @@ For testing and development use: use latest master branch
 ### How do I properly terminate my Producer or Consumer without loosing messages?
 
 This is covered in [Proper ermination sequence](Proper-termination-sequence)
+
+
+### Can librdkafka create, modify or delete topics?
+
+No, there is currently no Kafka protocol support for managing topics, but work is being done in [KIP-4](https://cwiki.apache.org/confluence/display/KAFKA/KIP-4+-+Command+line+and+centralized+administrative+operations).
+
+librdkafka does support automatic topic creation, which needs to be enabled with `auto.create.topics.enable=true` on the **broker**.
