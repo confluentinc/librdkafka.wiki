@@ -25,7 +25,7 @@ the certificate and key generation steps outlined in the above link. It will be 
 
 If you dont have a proper CA certificate you can generate your own for testing.
 
-`tests/gen-ssl-certs.sh ca ca-cert <the_ca_CN>`
+`gen-ssl-certs.sh ca ca-cert <the_ca_CN>`
 
 
 ## Create broker keystore
@@ -55,7 +55,7 @@ This is only needed if you want to use the official Java clients that uses a Jav
 
 For each client (let `$CLIENT` be client name), do:
 
-`tests/gen-ssl-certs.sh -k client ca-cert client_${CLIENT}_ ${CLIENT}`
+`gen-ssl-certs.sh -k client ca-cert client_${CLIENT}_ ${CLIENT}`
 
 
 
