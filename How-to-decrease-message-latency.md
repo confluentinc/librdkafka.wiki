@@ -7,3 +7,5 @@ When trying to minimize end-to-end latency it is important to adjust both of the
 * `fetch.wait.max.ms` - set to your allowed maximum latency, e.g. 10 (ms).
 
 Setting `fetch.wait.max.ms` too low (lower than the partition message rate) causes the occassional FetchRequest to return empty before any new messages were seen on the broker, this in turn kicks in the `fetch.error.backoff.ms` timer that waits that long before the next FetchRequest. So you might want to decrease `fetch.error.backoff.ms` too.
+
+You can also minimize `socket.blocking.max.ms` for both producer and consumer.
