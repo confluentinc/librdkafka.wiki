@@ -34,6 +34,7 @@ Field | Type | Example | Description
 name | string | `"rdkafka#producer-1"` | Handle instance name
 type | string | `"producer"` | Instance type (producer or consumer)
 ts | int | 12345678912345 | librdkafka's internal monotonic clock (micro seconds)
+time | int | | Wall clock time in seconds since the epoch
 replyq | int | | Number of ops waiting in queue for application to serve with rd_kafka_poll()
 msg_cnt | int | | Current number of messages in instance queues
 msg_size | int | | Current total size of messages in instance queues
