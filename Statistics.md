@@ -1,6 +1,8 @@
 librdkafka optionally emits internal metrics every `statistics.interval.ms` if a `stats_cb` has been registered.
 The stats are provided as a JSON object string.
 
+**Note**: This page documents the metrics available in librdkafka master, some fields may be missing in older versions of librdkafka. 
+
 
 ## General structure
 
