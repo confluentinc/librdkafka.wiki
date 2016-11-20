@@ -17,6 +17,7 @@ The stats are provided as a JSON object string.
      <partitions fields>
    }
  }
+[, "cgrp": { <cgrp fields> } ]
 }
 ```
 
@@ -39,7 +40,7 @@ msg_size_max | int | | Threshold: maximum total size of messages allowed
 simple_cnt | int | | Internal tracking of legacy vs new consumer API state
 brokers | object | | Dict of brokers, key is broker name, value is object. See **brokers** below
 topics | object | | Dict of topics, key is topic name, value is object. See **topics** below
-
+cgrp | object | | Consumer group metrics. See **cgrp** below
 
 ## brokers
 
@@ -127,3 +128,11 @@ txmsgs | int | | Total number of messages transmitted (produced)
 txbytes | int | | Total number of bytes transmitted
 msgs | int | | Total number of messages received (consumed)
 rx_ver_drops | int | | Dropped outdated messages
+
+
+## cgrp
+
+Field | Type | Example | Description
+----- | ---- | ------- | -----------
+rebalance_age | int | | Time elapsed since last rebalance (assign or revoke)
+rebalance_cnt | int | | Total number of rebalances (assign or revoke)
