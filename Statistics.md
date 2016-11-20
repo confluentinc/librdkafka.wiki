@@ -136,3 +136,4 @@ Field | Type | Example | Description
 ----- | ---- | ------- | -----------
 rebalance_age | int | | Time elapsed since last rebalance (assign or revoke)
 rebalance_cnt | int | | Total number of rebalances (assign or revoke)
+assignment_size | int | | Current assignment's partition count
