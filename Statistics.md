@@ -24,9 +24,6 @@ The stats are provided as a JSON object string.
 ```
 
 
-*Note*: librdkafka makes use of the system's monotonic clock if one is available, else falls back to the system wall clock time. This clock is represented in number of microseconds since the unix epoch (1970).
-
-
 ## Top-level
 
 Field | Type | Example | Description
@@ -52,7 +49,7 @@ Field | Type | Example | Description
 name | string | `"example.com:9092/13"` | Broker hostname, port and broker id
 nodeid | int | 13 | Broker id (-1 for bootstraps)
 state | string | | Broker state
-stateage | int | | Time of last broker state change (librdkafka's clock) 
+stateage | int | | Time since last broker state change (microseconds) 
 outbuf_cnt | int | | Number of requests awaiting transmission to broker
 outbuf_msg_cnt | int | | Number of messages in outbuf_cnt
 waitresp_cnt | int | | Number of requests in-flight to broker awaiting response
@@ -137,7 +134,7 @@ rx_ver_drops | int | | Dropped outdated messages
 
 Field | Type | Example | Description
 ----- | ---- | ------- | -----------
-rebalance_age | int | | Time elapsed since last rebalance (assign or revoke)
+rebalance_age | int | | Time elapsed since last rebalance (assign or revoke) (milliseconds)
 rebalance_cnt | int | | Total number of rebalances (assign or revoke)
 assignment_size | int | | Current assignment's partition count
 
