@@ -1,7 +1,6 @@
 librdkafka optionally emits internal metrics every `statistics.interval.ms` if a `stats_cb` has been registered.
 The stats are provided as a JSON object string.
 
-*Note*: librdkafka makes use of the system's monotonic clock if one is available, else falls back to the system wall clock time. This clock is represented in number of microseconds since the unix epoch (1970).
 
 ## General structure
 
@@ -20,6 +19,10 @@ The stats are provided as a JSON object string.
  }
 }
 ```
+
+
+*Note*: librdkafka makes use of the system's monotonic clock if one is available, else falls back to the system wall clock time. This clock is represented in number of microseconds since the unix epoch (1970).
+
 
 ## Top-level
 
