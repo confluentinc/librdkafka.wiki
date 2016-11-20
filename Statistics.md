@@ -18,6 +18,8 @@ msg_max | int | | Threshold: maximum number of messages allowed
 msg_size_max | int | | Threshold: maximum total size of messages allowed
 simple_cnt | int | | Internal tracking of legacy vs new consumer API state
 brokers | object | | Dict of brokers, key is broker name, value is object. See **brokers** below
+topics | object | | Dict of topics, key is topic name, value is object. See **topics** below
+
 
 ## brokers
 
@@ -45,7 +47,7 @@ zbuf_grow | int | | Total number of decompression buffer size increases
 buf_grow | int | | Total number of buffer size increases
 rtt | object | | Broker latency / round-trip time. See *Window stats* below
 throttle | object | | Broker throttling time. See *Window stats* below
-toppars | object | | Metrics for partitions handled by this broker handle. See *toppars* below
+toppars | object | | Partitions handled by this broker handle. Key is "topic-partition". See *brokers.toppars* below
 
 
 ## Window stats
@@ -61,9 +63,47 @@ sum | int | | Sum of values
 cnt | int | | Number of value samples
 
 
-## toppars
-
-Per-partition metrics
+## brokers.toppars
 
 Field | Type | Example | Description
 ----- | ---- | ------- | -----------
+topic | string | atopic | Topic name
+partition | int | 3 | Partition id
+
+## topics
+
+Field | Type | Example | Description
+----- | ---- | ------- | -----------
+topic | string | atopic | Topic name
+metadata_age | int | | Age of metadata from broker for this topic (milliseconds)
+partitions | object | | Partitions dict, key is partition id. See **partitions** below.
+
+
+## partitions
+
+Field | Type | Example | Description
+----- | ---- | ------- | -----------
+partition | int | 3 | Partition Id (-1 for internal UA/UnAssigned partition)
+leader | int | | Current leader broker id
+desired | bool | | Partition is explicitly desired by application
+unknown | bool | | Partition not seen in topic metadata from broker
+msgq_cnt | int | | Number of messages waiting to be produced in first-level queue
+msgq_bytes | int | | Number of bytes in msgq_bytes
+xmit_msgq | int | | Number of messages ready to be produced in transmit queue
+xmit_msgq_bytes | int | | Number of bytes in xmit_msgq
+fetchq_cnt | int | | Number of pre-fetched messages in fetch queue
+fetchq_size | int | | Bytes in fetchq
+fetch_state | string | | Consumer fetch state for this partition
+query_offset | int | | Current/Last logical offset query
+next_offset | int | | Next offset to fetch
+app_offset | int | | Offset of last message passed to application
+stored_offset | int | | Offset to be committed
+committed_offset | int | | Last committed offset
+eof_offset | int | | Last PARTITION_EOF signaled offset
+lo_offset | int | | Partition's low watermark offset on broker
+hi_offset | int | | Partition's high watermark offset on broker
+consumer_lag | int | | Difference between hi_offset - app_offset
+txmsgs | int | | Total number of messages transmitted (produced)
+txbytes | int | | Total number of bytes transmitted
+msgs | int | | Total number of messages received (consumed)
+rx_ver_drops | int | | Dropped outdated messages
