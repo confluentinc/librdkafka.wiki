@@ -74,7 +74,7 @@ The C++ interface may lag behind the C interface functionally (but usually not b
 
 ### What version should I use?
 
-For production use: use latest official release (currently [0.9.1](https://github.com/edenhill/librdkafka/releases/tag/0.9.1))
+For production use: use latest official [release](https://github.com/edenhill/librdkafka/releases)
 
 For testing and development use: use latest master branch
 
