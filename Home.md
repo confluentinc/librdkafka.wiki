@@ -1,7 +1,8 @@
 # Generic
 * **[FAQ](FAQ)**
-* [Proper termination sequence](Proper-termination-sequence)
 * [Broker version compatibility](Broker-version-compatibility)
+* [Proper termination sequence](Proper-termination-sequence)
+* [Statistics](Statistics)
 * [How to decrease message latency](How-to-decrease-message-latency)
 * [Using SSL with librdkafka](https://github.com/edenhill/librdkafka/wiki/Using-SSL-with-librdkafka)
 * [Using SASL and Kerberos with librdkafka](https://github.com/edenhill/librdkafka/wiki/Using-SASL-with-librdkafka)
