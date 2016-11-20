@@ -139,3 +139,341 @@ Field | Type | Example | Description
 rebalance_age | int | | Time elapsed since last rebalance (assign or revoke)
 rebalance_cnt | int | | Total number of rebalances (assign or revoke)
 assignment_size | int | | Current assignment's partition count
+
+
+# Example output
+
+This example output is from a short-lived high level consumer using the following command:
+`rdkafka_performance -G myfinegroup -b 0 -t test -o beginning -T 2000 -Y 'cat > stats.json'`
+
+```
+{
+  "name": "rdkafka#consumer-1",
+  "type": "consumer",
+  "ts": 895747604205,
+  "time": 1479659343,
+  "replyq": 0,
+  "msg_cnt": 0,
+  "msg_size": 0,
+  "msg_max": 0,
+  "msg_size_max": 0,
+  "simple_cnt": 0,
+  "brokers": {
+    "0:9092/bootstrap": {
+      "name": "0:9092/bootstrap",
+      "nodeid": -1,
+      "state": "UP",
+      "stateage": 5989882,
+      "outbuf_cnt": 0,
+      "outbuf_msg_cnt": 0,
+      "waitresp_cnt": 0,
+      "waitresp_msg_cnt": 0,
+      "tx": 2,
+      "txbytes": 56,
+      "txerrs": 0,
+      "txretries": 0,
+      "req_timeouts": 0,
+      "rx": 2,
+      "rxbytes": 31692,
+      "rxerrs": 0,
+      "rxcorriderrs": 0,
+      "rxpartial": 0,
+      "zbuf_grow": 0,
+      "buf_grow": 0,
+      "rtt": {
+        "min": 0,
+        "max": 0,
+        "avg": 0,
+        "sum": 0,
+        "cnt": 0
+      },
+      "throttle": {
+        "min": 0,
+        "max": 0,
+        "avg": 0,
+        "sum": 0,
+        "cnt": 0
+      },
+      "toppars": {}
+    },
+    "localhost:9092/2": {
+      "name": "localhost:9092/2",
+      "nodeid": 2,
+      "state": "UP",
+      "stateage": 5958663,
+      "outbuf_cnt": 0,
+      "outbuf_msg_cnt": 0,
+      "waitresp_cnt": 1,
+      "waitresp_msg_cnt": 0,
+      "tx": 54,
+      "txbytes": 3650,
+      "txerrs": 0,
+      "txretries": 0,
+      "req_timeouts": 0,
+      "rx": 53,
+      "rxbytes": 89546,
+      "rxerrs": 0,
+      "rxcorriderrs": 0,
+      "rxpartial": 0,
+      "zbuf_grow": 0,
+      "buf_grow": 0,
+      "rtt": {
+        "min": 721,
+        "max": 106064,
+        "avg": 87530,
+        "sum": 1925664,
+        "cnt": 22
+      },
+      "throttle": {
+        "min": 0,
+        "max": 0,
+        "avg": 0,
+        "sum": 0,
+        "cnt": 19
+      },
+      "toppars": {
+        "test-1": {
+          "topic": "test",
+          "partition": 1
+        }
+      }
+    },
+    "localhost:9094/4": {
+      "name": "localhost:9094/4",
+      "nodeid": 4,
+      "state": "UP",
+      "stateage": 5958663,
+      "outbuf_cnt": 0,
+      "outbuf_msg_cnt": 0,
+      "waitresp_cnt": 1,
+      "waitresp_msg_cnt": 0,
+      "tx": 40,
+      "txbytes": 3042,
+      "txerrs": 0,
+      "txretries": 0,
+      "req_timeouts": 0,
+      "rx": 39,
+      "rxbytes": 87058,
+      "rxerrs": 0,
+      "rxcorriderrs": 0,
+      "rxpartial": 0,
+      "zbuf_grow": 0,
+      "buf_grow": 0,
+      "rtt": {
+        "min": 100169,
+        "max": 101198,
+        "avg": 100730,
+        "sum": 2014600,
+        "cnt": 20
+      },
+      "throttle": {
+        "min": 0,
+        "max": 0,
+        "avg": 0,
+        "sum": 0,
+        "cnt": 20
+      },
+      "toppars": {
+        "test-3": {
+          "topic": "test",
+          "partition": 3
+        },
+        "test-0": {
+          "topic": "test",
+          "partition": 0
+        }
+      }
+    },
+    "localhost:9093/3": {
+      "name": "localhost:9093/3",
+      "nodeid": 3,
+      "state": "UP",
+      "stateage": 5958647,
+      "outbuf_cnt": 0,
+      "outbuf_msg_cnt": 0,
+      "waitresp_cnt": 1,
+      "waitresp_msg_cnt": 0,
+      "tx": 44,
+      "txbytes": 2688,
+      "txerrs": 0,
+      "txretries": 0,
+      "req_timeouts": 0,
+      "rx": 43,
+      "rxbytes": 90161,
+      "rxerrs": 0,
+      "rxcorriderrs": 0,
+      "rxpartial": 0,
+      "zbuf_grow": 0,
+      "buf_grow": 0,
+      "rtt": {
+        "min": 99647,
+        "max": 101254,
+        "avg": 100612,
+        "sum": 2012247,
+        "cnt": 20
+      },
+      "throttle": {
+        "min": 0,
+        "max": 0,
+        "avg": 0,
+        "sum": 0,
+        "cnt": 20
+      },
+      "toppars": {
+        "test-2": {
+          "topic": "test",
+          "partition": 2
+        }
+      }
+    }
+  },
+  "topics": {
+    "test": {
+      "topic": "test",
+      "metadata_age": 4957,
+      "partitions": {
+        "0": {
+          "partition": 0,
+          "leader": 4,
+          "desired": true,
+          "unknown": false,
+          "msgq_cnt": 0,
+          "msgq_bytes": 0,
+          "xmit_msgq_cnt": 0,
+          "xmit_msgq_bytes": 0,
+          "fetchq_cnt": 0,
+          "fetchq_size": 0,
+          "fetch_state": "active",
+          "query_offset": -2,
+          "next_offset": 427,
+          "app_offset": 427,
+          "stored_offset": 427,
+          "commited_offset": 427,
+          "committed_offset": 427,
+          "eof_offset": 427,
+          "lo_offset": -1001,
+          "hi_offset": 427,
+          "consumer_lag": 0,
+          "txmsgs": 0,
+          "txbytes": 0,
+          "msgs": 0,
+          "rx_ver_drops": 0
+        },
+        "1": {
+          "partition": 1,
+          "leader": 2,
+          "desired": true,
+          "unknown": false,
+          "msgq_cnt": 0,
+          "msgq_bytes": 0,
+          "xmit_msgq_cnt": 0,
+          "xmit_msgq_bytes": 0,
+          "fetchq_cnt": 0,
+          "fetchq_size": 0,
+          "fetch_state": "active",
+          "query_offset": -2,
+          "next_offset": 436,
+          "app_offset": 436,
+          "stored_offset": 436,
+          "commited_offset": 436,
+          "committed_offset": 436,
+          "eof_offset": 436,
+          "lo_offset": -1001,
+          "hi_offset": 436,
+          "consumer_lag": 0,
+          "txmsgs": 0,
+          "txbytes": 0,
+          "msgs": 0,
+          "rx_ver_drops": 0
+        },
+        "2": {
+          "partition": 2,
+          "leader": 3,
+          "desired": true,
+          "unknown": false,
+          "msgq_cnt": 0,
+          "msgq_bytes": 0,
+          "xmit_msgq_cnt": 0,
+          "xmit_msgq_bytes": 0,
+          "fetchq_cnt": 0,
+          "fetchq_size": 0,
+          "fetch_state": "active",
+          "query_offset": -2,
+          "next_offset": 458,
+          "app_offset": 458,
+          "stored_offset": 458,
+          "commited_offset": 458,
+          "committed_offset": 458,
+          "eof_offset": 458,
+          "lo_offset": -1001,
+          "hi_offset": 458,
+          "consumer_lag": 0,
+          "txmsgs": 0,
+          "txbytes": 0,
+          "msgs": 0,
+          "rx_ver_drops": 0
+        },
+        "3": {
+          "partition": 3,
+          "leader": 4,
+          "desired": true,
+          "unknown": false,
+          "msgq_cnt": 0,
+          "msgq_bytes": 0,
+          "xmit_msgq_cnt": 0,
+          "xmit_msgq_bytes": 0,
+          "fetchq_cnt": 0,
+          "fetchq_size": 0,
+          "fetch_state": "active",
+          "query_offset": -2,
+          "next_offset": 497,
+          "app_offset": 497,
+          "stored_offset": 497,
+          "commited_offset": 497,
+          "committed_offset": 497,
+          "eof_offset": 497,
+          "lo_offset": -1001,
+          "hi_offset": 497,
+          "consumer_lag": 0,
+          "txmsgs": 0,
+          "txbytes": 0,
+          "msgs": 0,
+          "rx_ver_drops": 0
+        },
+        "-1": {
+          "partition": -1,
+          "leader": -1,
+          "desired": false,
+          "unknown": false,
+          "msgq_cnt": 0,
+          "msgq_bytes": 0,
+          "xmit_msgq_cnt": 0,
+          "xmit_msgq_bytes": 0,
+          "fetchq_cnt": 0,
+          "fetchq_size": 0,
+          "fetch_state": "none",
+          "query_offset": 0,
+          "next_offset": 0,
+          "app_offset": -1001,
+          "stored_offset": -1001,
+          "commited_offset": -1001,
+          "committed_offset": -1001,
+          "eof_offset": -1001,
+          "lo_offset": -1001,
+          "hi_offset": -1001,
+          "consumer_lag": -1,
+          "txmsgs": 0,
+          "txbytes": 0,
+          "msgs": 0,
+          "rx_ver_drops": 0
+        }
+      }
+    }
+  },
+  "cgrp": {
+    "rebalance_age": 5251,
+    "rebalance_cnt": 2,
+    "assignment_size": 4
+  }
+}
+```
