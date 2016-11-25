@@ -66,9 +66,9 @@ rxcorriderrs | int | | Total number of unmatched correlation ids in response (ty
 rxpartial | int | | Total number of partial messagesets received
 zbuf_grow | int | | Total number of decompression buffer size increases
 buf_grow | int | | Total number of buffer size increases
-int_latency | rtt object | | Internal producer queue latency in microseconds. See *Window stats* below
-rtt | rtt object | | Broker latency / round-trip time. See *Window stats* below
-throttle | rtt object | | Broker throttling time. See *Window stats* below
+int_latency | object | | Internal producer queue latency in microseconds. See *Window stats* below
+rtt | object | | Broker latency / round-trip time. See *Window stats* below
+throttle | object | | Broker throttling time. See *Window stats* below
 toppars | object | | Partitions handled by this broker handle. Key is "topic-partition". See *brokers.toppars* below
 
 
