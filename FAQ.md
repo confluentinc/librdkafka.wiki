@@ -89,3 +89,12 @@ This is covered in [Proper termination sequence](Proper-termination-sequence)
 No, there is currently no Kafka protocol support for managing topics, but work is being done in [KIP-4](https://cwiki.apache.org/confluence/display/KAFKA/KIP-4+-+Command+line+and+centralized+administrative+operations).
 
 librdkafka does support automatic topic creation, which needs to be enabled with `auto.create.topics.enable=true` on the **broker**.
+
+### How are tombstones (deletes) represented in compacted topics
+
+A record tombstone is represented in Kafka compacted topics by a valid key and null payload.
+
+For the producer: simply pass NULL for the value/payload pointer in the `..produce()` call.
+
+For the consumer: treat `message->payload == NULL` as tombstone.
+
