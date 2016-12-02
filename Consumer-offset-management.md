@@ -23,6 +23,7 @@ Offsets are written to a local file, defaulting to `{offset.store.path}/topicnam
 
 ### Topic configuration properties
 
+* `offset.store.method` - Offset commit store method: 'file' - local file store (offset.store.path, et.al), 'broker' - broker commit store (requires Apache Kafka 0.8.2 or later on the broker).
 * `offset.store.path` - Path to local file for storing offsets. If the path is a directory a filename will be automatically generated in that directory based on the topic and partition. Defaults to the current directory.
 * `offset.store.sync.interval.ms` - fsync() interval for the offset file, in milliseconds. Use -1 to disable syncing, and 0 for immediate sync after each write.
 
