@@ -1,0 +1,3 @@
+The high-level Kafka consumer (KafkaConsumer in C++) will start consuming at the last committed offset by default, if there is no previously committed offset for the topic+partition and group it will fall back on the **topic** configuration property `auto.offset.reset` which defaults to `latest`, thus starting to consume at the end of the partition (only new messages will be consumed).
+
+To manually set the starting offset for a partition the `assign()` API allows you to specify the start offset for each partition by setting the `.offset` field in the `topic_partition_t` element to either an absolute offset (>=0) or one of the logical offsets (BEGINNING, END, STORED, TAIL(..)).
