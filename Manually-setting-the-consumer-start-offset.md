@@ -12,7 +12,7 @@ void my_rebalance_cb (rd_kafka_t *rk, rd_kafka_resp_err_t err,
                       rd_kafka_topic_partition_list_t *partitions, void *opaque) {
    if (err == RD_KAFKA_RESP_ERR__ASSIGN_PARTITIONS) {
        rd_kafka_topic_partition_t *part;
-       if ((part = rd_kafka_topic_partition_find(partitions, "mytopic", 3)))
+       if ((part = rd_kafka_topic_partition_list_find(partitions, "mytopic", 3)))
            part->offset = 1234;
        rd_kafka_assign(rk, partitions);
    }  else {
