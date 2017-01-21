@@ -38,6 +38,9 @@ The `default_topic_conf` configuration property solves this, it takes a topic co
 
 If you need special configuration for a sub-set of your topics you will need to create them prior to calling subscribe() or assign() and pass their explicit configuration objects at topic creation time.
 
+### Sync offset commits are slow
+
+If the current controller broker is also partition leader for one more partitions that the consumer is fetching from an outstanding FetchRequest will block sub-sequent OffsetCommitRequests queued on the same connection for up to `fetch.wait.max.ms`. This is only a problem if no new messages are arriving at the partition. The workaround is to decrease `fetch.wait.max.ms` (default 100ms).
 
  
 
