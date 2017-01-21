@@ -40,7 +40,7 @@ If you need special configuration for a sub-set of your topics you will need to 
 
 ### Sync offset commits are slow
 
-If the current controller broker is also partition leader for one more partitions that the consumer is fetching from an outstanding FetchRequest will block sub-sequent OffsetCommitRequests queued on the same connection for up to `fetch.wait.max.ms`. This is only a problem if no new messages are arriving at the partition. The workaround is to decrease `fetch.wait.max.ms` (default 100ms).
+If the current controller broker is also partition leader for one or more partitions that the consumer is fetching from, an outstanding FetchRequest will block sub-sequent OffsetCommitRequests queued on the same connection for up to `fetch.wait.max.ms`. This is only a problem if no new messages are arriving at the partition. The workaround is to decrease `fetch.wait.max.ms` (default 100ms).
 
  
 
