@@ -125,12 +125,18 @@ For example:
 rdkafka_example.exe -P -t SOME_TOPIC -b **_HOST_**.fully_qualified:9093 -X security.protocol=SASL_PLAINTEXT -X sasl.kerberos.service.name= kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM -X sasl.kerberos.principal=kafka -d security,protocol,broker
 
 Useful links:
-1. https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/security/auth/module/Krb5LoginModule.html
-2. https://technet.microsoft.com/en-us/library/cc753771(v=ws.11).aspx
-3. http://serverfault.com/questions/573881/setting-kerberos-ktpass-ktab-all-that-jaas
-4. http://forums.devx.com/showthread.php?174746-NegotiateStream-can%92t-work-with-Kerberos-NTLM-GSSAPI-over-SASL-(POP3-IMAP-SMTP)
-5. https://community.hortonworks.com/questions/24853/client-not-found-in-kerberos-database-error.html
-6. http://www.coastrd.com/c-schannel-smtp
+1. https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/security/auth/module/Krb5LoginModule.html  
+
+2. https://technet.microsoft.com/en-us/library/cc753771(v=ws.11).aspx  
+
+3. http://serverfault.com/questions/573881/setting-kerberos-ktpass-ktab-all-that-jaas  
+
+4. http://forums.devx.com/showthread.php?174746-NegotiateStream-can%92t-work-with-Kerberos-NTLM-GSSAPI-over-SASL-(POP3-IMAP-SMTP)  
+
+5. https://community.hortonworks.com/questions/24853/client-not-found-in-kerberos-database-error.html  
+
+6. http://www.coastrd.com/c-schannel-smtp  
+
 
 
 
