@@ -52,6 +52,8 @@ Once the keytabs are created place them in a similar directory where Zookeeper/K
 
 ## Zookeeper config files
 
+_Note: Zookeeper authentication is optional and not required for client->Kafka cluster authentication._
+
 1.Add the following entries (at the end of the file) to the zookeeper config file (zoo.cfg):
 
     authProvider.1=org.apache.zookeeper.server.auth.SASLAuthenticationProvider
