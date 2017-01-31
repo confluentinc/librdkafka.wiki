@@ -40,10 +40,8 @@ Once the keytabs are created place them in a similar directory where Zookeeper/K
 
 1.	Add the following entries (at the end of the file) to the zookeeper config file (zoo.cfg):
 
-  
-authProvider.1=org.apache.zookeeper.server.auth.SASLAuthenticationProvider  
-
-jaasLoginRenew=3600000  
+    authProvider.1=org.apache.zookeeper.server.auth.SASLAuthenticationProvider  
+    jaasLoginRenew=3600000  
 
 2.	In the same directory where the zoo.cfg file is edit the jaas.conf file so that it has this content:
 
