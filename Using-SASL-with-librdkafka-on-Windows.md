@@ -7,33 +7,33 @@ _For a Unix-based system (Debian/Ubuntu, RedHat, MacOS/OSX) please follow guide_
 ## AD Administrator setup
 
 ### 1.	Setup AD users
-Create AD user for Zookeeper/Kafka (the format is AD domain\AD user name):
+Create AD user for Zookeeper/Kafka (the format is AD DOMAIN\AD user name):
 
-•	domain\Zookeeper_test (say the password is zk_password)
+•	DOMAIN\Zookeeper_test (say the password is zk_password)
 
-•	domain\Kafka_test (say the password is kfk_password)
+•	DOMAIN\Kafka_test (say the password is kfk_password)
 
 ### 2.	Create Kerberos principals
 Ask the AD administrator to run (where UPPERCASE_REALM is the Kerberos realm for the **_HOST_** - for example COMPANY.COM):
 
-    SETSPN -S zookeeper/HOST@UPPERCASE_REALM domain\Zookeeper_test SETSPN -S zookeeper/HOST.fully_qualified@UPPERCASE_REALM domain\Zookeeper_test
+    SETSPN -S zookeeper/HOST@UPPERCASE_REALM DOMAIN\Zookeeper_test SETSPN -S zookeeper/HOST.fully_qualified@UPPERCASE_REALM DOMAIN\Zookeeper_test
 
-    SETSPN -S kafka/HOST@UPPERCASE_REALM domain\Kafka_test SETSPN -S kafka/HOST.fully_qualified@UPPERCASE_REALM domain\Kafka_test
+    SETSPN -S kafka/HOST@UPPERCASE_REALM DOMAIN\Kafka_test SETSPN -S kafka/HOST.fully_qualified@UPPERCASE_REALM DOMAIN\Kafka_test
 
 ### 3.	Create Kerberos Keytabs
 https://technet.microsoft.com/en-us/library/cc753771(v=ws.11).aspx
 
 You will need the respective AD user password from step 1; the SPN from step 2; and a folder for the generated output (you can call this folder C:\keytabs).
 
-We will create keytab data for both the simple and fully qualified domain name of the **_HOST_**.
+We will create keytab data for both the simple and fully qualified DOMAIN name of the **_HOST_**.
 
 Note that the ktpass utility might not be available on all versions of Windows:
 
-    ktpass -princ zookeeper/**_HOST_**@UPPERCASE_REALM -mapuser domain\Zookeeper_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass zk_password -out C:\keytabs\zookeeper.ktab
-    ktpass -princ zookeeper/**_HOST_**.fully_qualified@UPPERCASE_REALM -mapuser domain\Zookeeper_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass zk_password -in C:\keytabs\zookeeper.ktab -out C:\keytabs\zookeeper.ktab
+    ktpass -princ zookeeper/**_HOST_**@UPPERCASE_REALM -mapuser DOMAIN\Zookeeper_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass zk_password -out C:\keytabs\zookeeper.ktab
+    ktpass -princ zookeeper/**_HOST_**.fully_qualified@UPPERCASE_REALM -mapuser DOMAIN\Zookeeper_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass zk_password -in C:\keytabs\zookeeper.ktab -out C:\keytabs\zookeeper.ktab
 
-    ktpass -princ kafka/**_HOST_**@UPPERCASE_REALM -mapuser domain\Kafka_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass kfk_password -out C:\keytabs\kafka.ktab
-    ktpass -princ kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM -mapuser domain\Kafka_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass kfk_password -in C:\keytabs\kafka.ktab -out C:\keytabs\kafka.ktab
+    ktpass -princ kafka/**_HOST_**@UPPERCASE_REALM -mapuser DOMAIN\Kafka_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass kfk_password -out C:\keytabs\kafka.ktab
+    ktpass -princ kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM -mapuser DOMAIN\Kafka_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass kfk_password -in C:\keytabs\kafka.ktab -out C:\keytabs\kafka.ktab
 
 Once the keytabs are created place them in a similar directory where Zookeeper/Kafka can access them. We will use these local files in the next sections.
 
@@ -69,7 +69,7 @@ The updated command file should look like this:
 
 Note: the bold entry is optional and only required if you want to see detailed information from the security module.
 
-4.When you run Zookeeper process make sure it runs as domain\Zookeeper_test.
+4.When you run Zookeeper process make sure it runs as DOMAIN\Zookeeper_test.
 
 ## Kafka config files
 
@@ -116,7 +116,7 @@ Note: the bold entry is optional and only required if you want to see detailed i
 If all works immediately then great, otherwise you  to have a look at the console output with the following modifier in the jaas files (both Zookeeper and Kafka): 
 debug="true"  
 
-4.When you run Kafka process make sure it runs as domain\Kafka_test.
+4.When you run Kafka process make sure it runs as DOMAIN\Kafka_test.
 
 
 Now you can try out the SASL_WIN32 kafka driver as updated by @zyzil. Please see here.
