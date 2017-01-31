@@ -112,19 +112,21 @@ Client {
 -Djava.security.auth.login.config="%~dp0../../config/kafka_server_jaas.conf"
 The updated command file should look like this:
 
-set KAFKA_LOG4J_OPTS=-Dlog4j.configuration=file:"%~dp0../../config/log4j.properties" -Dkafka.logs.dir="%Dkafka_logs_dir%" -Djava.security.auth.login.config="%~dp0../../config/kafka_server_jaas.conf" -Dsun.security.krb5.debug=true
+set KAFKA_LOG4J_OPTS=-Dlog4j.configuration=file:"%~dp0../../config/log4j.properties" -Dkafka.logs.dir="%Dkafka_logs_dir%" -Djava.security.auth.login.config="%~dp0../../config/kafka_server_jaas.conf" -Dsun.security.krb5.debug=true  
+
 Note: the bold entry is optional and only required if you want to see detailed information from the security module.
 If all works immediately then great, otherwise you  to have a look at the console output with the following modifier in the jaas files (both Zookeeper and Kafka): 
 debug="true"
 6.	When you run Kafka process make sure it runs as domain\Kafka_test.
 
 
-Now you can try out the SASL_WIN32 kafka driver as updated by zyzil. Please see here.
+Now you can try out the SASL_WIN32 kafka driver as updated by @zyzil. Please see here.
 For example:
 
 rdkafka_example.exe -P -t SOME_TOPIC -b **_HOST_**.fully_qualified:9093 -X security.protocol=SASL_PLAINTEXT -X sasl.kerberos.service.name= kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM -X sasl.kerberos.principal=kafka -d security,protocol,broker
 
-Useful links:
+Useful links:  
+
 1. https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/security/auth/module/Krb5LoginModule.html  
 
 2. https://technet.microsoft.com/en-us/library/cc753771(v=ws.11).aspx  
