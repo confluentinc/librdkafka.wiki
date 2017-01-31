@@ -93,24 +93,42 @@ sasl.mechanism=GSSAPI
 
 
 2.	In the same directory where server.properties file is edit the kafka_server_jaas.conf file so that it has this content:
-//For connections to Kafka.
-KafkaServer  {
-  com.sun.security.auth.module.Krb5LoginModule required
-  useKeyTab="true"
-  principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"
-  storeKey="true"
-  serviceName="kafka"
-  keyTab="C:/keytabs/kafka.ktab";
-};
 
-//For connections to Zookeeper.
-Client {
-    com.sun.security.auth.module.Krb5LoginModule required
-  useKeyTab="true"
-  principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"
-  serviceName="kafka"
-  keyTab="C:/keytabs/kafka.ktab";
-};
+//For connections to Kafka.
+
+KafkaServer  {  
+
+  com.sun.security.auth.module.Krb5LoginModule required  
+
+  useKeyTab="true"  
+
+  principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
+
+  storeKey="true"  
+
+  serviceName="kafka"  
+
+  keyTab="C:/keytabs/kafka.ktab";  
+
+};  
+
+
+//For connections to Zookeeper.  
+
+Client {  
+
+  com.sun.security.auth.module.Krb5LoginModule required  
+
+  useKeyTab="true"  
+
+  principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
+
+  serviceName="kafka"  
+
+  keyTab="C:/keytabs/kafka.ktab";  
+
+};  
+
 
 
 5.	Edit the kafka runner batch file (windows\kafka-server-start.bat) to have this:
