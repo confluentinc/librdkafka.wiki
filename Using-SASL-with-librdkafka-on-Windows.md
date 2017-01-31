@@ -57,7 +57,7 @@ https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/securit
         keyTab="C:/keytabs/zookeeper.ktab";  
      };  
 
-3. Edit the zookeeper runner batch file (zkServer.cmd) to have this:
+3.Edit the zookeeper runner batch file (zkServer.cmd) to have this:
 
     -Djava.security.auth.login.config="%~dp0../conf/jaas.conf"
 
@@ -67,7 +67,7 @@ The updated command file should look like this:
 
 Note: the bold entry is optional and only required if you want to see detailed information from the security module.
 
-4. When you run Zookeeper process make sure it runs as domain\Zookeeper_test.
+4.When you run Zookeeper process make sure it runs as domain\Zookeeper_test.
 
 ## Kafka config files
 
