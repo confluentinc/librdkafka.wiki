@@ -51,21 +51,21 @@ Description of values:
 https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/security/auth/module/Krb5LoginModule.html
 
   
-Server {  
+    Server {  
 
-    com.sun.security.auth.module.Krb5LoginModule required  
+        com.sun.security.auth.module.Krb5LoginModule required  
 
-    useKeyTab="true"  
+        useKeyTab="true"  
 
-    principal="zookeeper/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
+        principal="zookeeper/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
 
-    storeKey="true"  
+        storeKey="true"  
 
-    serviceName="zookeeper"  
+        serviceName="zookeeper"  
 
-    keyTab="C:/keytabs/zookeeper.ktab";  
+        keyTab="C:/keytabs/zookeeper.ktab";  
   
-};  
+    };  
 
 
 3.	Edit the zookeeper runner batch file (zkServer.cmd) to have this:
