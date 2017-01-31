@@ -1,6 +1,6 @@
 # Windows Zookeeper/Kafka SSPI
 
-For a trivial zookeeper/kafka ensemble/cluster all running on machine: **_HOST_**, perform the following steps.
+For a trivial zookeeper/kafka ensemble/cluster all running on machine: **_HOST_**, perform the following steps to enable SASL via SSPI.
 
 ## AD Administrator setup
 
