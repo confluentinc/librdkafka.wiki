@@ -9,9 +9,9 @@ Kerberos keytabs (file-based pre-authenticated keys) are created for each broker
 
 Decide on the following things:
 
-REALM - Your Kerberos realm, typically your operational domain **in upper case**. E.g., YOURDOMAIN.COM.
-HOST - Broker hostname, E.g., broker1. Quantify as necessary. Any casing works.
-DOMAIN - The Windows domain of the broker HOST. E.g. LONDON. Any casing works.
+* REALM - Your Kerberos realm, typically your operational domain **in upper case**. E.g., YOURDOMAIN.COM.
+* HOST - Broker hostname, E.g., broker1. Quantify as necessary. Any casing works.
+* DOMAIN - The Windows domain of the broker HOST. E.g. LONDON. Any casing works.
 
 ## AD Administrator setup
 
