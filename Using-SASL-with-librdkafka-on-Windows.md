@@ -58,8 +58,7 @@ https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/securit
         storeKey="true"  
         serviceName="zookeeper"  
         keyTab="C:/keytabs/zookeeper.ktab";  
- 
-    };  
+     };  
 
 
 3.	Edit the zookeeper runner batch file (zkServer.cmd) to have this:
@@ -77,52 +76,33 @@ Note: the bold entry is optional and only required if you want to see detailed i
 
 1.	Add the following entries (in the Socket Server Settings) to the kafka server config file (server.properties):  
 
-listeners=SASL_PLAINTEXT://**_HOST_**.fully_qualified:9093  
-
-security.inter.broker.protocol=SASL_PLAINTEXT  
-
-zookeeper.set.acl=true  
-
-sasl.mechanism=GSSAPI  
+    listeners=SASL_PLAINTEXT://**_HOST_**.fully_qualified:9093  
+    security.inter.broker.protocol=SASL_PLAINTEXT  
+    zookeeper.set.acl=true  
+    sasl.mechanism=GSSAPI  
 
 
 2.	In the same directory where server.properties file is edit the kafka_server_jaas.conf file so that it has this content:
 
-//For connections to Kafka.
-
-KafkaServer  {  
-
-  com.sun.security.auth.module.Krb5LoginModule required  
-
-  useKeyTab="true"  
-
-  principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
-
-  storeKey="true"  
-
-  serviceName="kafka"  
-
-  keyTab="C:/keytabs/kafka.ktab";  
-
-};  
+    //For connections to Kafka.
+    KafkaServer  {  
+      com.sun.security.auth.module.Krb5LoginModule required  
+      useKeyTab="true"  
+      principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
+      storeKey="true"  
+      serviceName="kafka"  
+      keyTab="C:/keytabs/kafka.ktab";  
+    };  
 
 
-//For connections to Zookeeper.  
-
-Client {  
-
-  com.sun.security.auth.module.Krb5LoginModule required  
-
-  useKeyTab="true"  
-
-  principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
-
-  serviceName="kafka"  
-
-  keyTab="C:/keytabs/kafka.ktab";  
-
-};  
-
+    //For connections to Zookeeper.  
+    Client {  
+      com.sun.security.auth.module.Krb5LoginModule required  
+      useKeyTab="true"  
+      principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
+      serviceName="kafka"  
+      keyTab="C:/keytabs/kafka.ktab";  
+    };  
 
 
 5.	Edit the kafka runner batch file (windows\kafka-server-start.bat) to have this:
