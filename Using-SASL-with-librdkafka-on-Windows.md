@@ -73,7 +73,9 @@ https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/securit
 
 3.Edit the zookeeper runner batch file (zkServer.cmd) to have this:
 
-    -Djava.security.auth.login.config="%~dp0../conf/jaas.conf"
+    -Djava.security.auth.login.config="%~dp0../conf/jaas.conf"  
+
+Note: The %~dp0 (that’s a zero) variable will expand to the drive letter and path of the batch file.
 
 The updated command file should look like this:
 
