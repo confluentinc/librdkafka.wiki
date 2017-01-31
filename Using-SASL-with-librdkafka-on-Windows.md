@@ -57,7 +57,7 @@ Server {
 
     useKeyTab="true"  
 
-    principal="zookeeper/HOST.fully_qualified@UPPERCASE_REALM"  
+    principal="zookeeper/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
 
     storeKey="true"  
 
@@ -82,7 +82,7 @@ Note: the bold entry is optional and only required if you want to see detailed i
 ## Kafka config files
 
 1.	Add the following entries (in the Socket Server Settings) to the kafka server config file (server.properties):
-listeners=SASL_PLAINTEXT://HOST.fully_qualified:9093 
+listeners=SASL_PLAINTEXT://**_HOST_**.fully_qualified:9093 
 security.inter.broker.protocol=SASL_PLAINTEXT
 zookeeper.set.acl=true
 sasl.mechanism=GSSAPI
@@ -92,7 +92,7 @@ sasl.mechanism=GSSAPI
 KafkaServer  {
   com.sun.security.auth.module.Krb5LoginModule required
   useKeyTab="true"
-  principal="kafka/HOST.fully_qualified@UPPERCASE_REALM"
+  principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"
   storeKey="true"
   serviceName="kafka"
   keyTab="C:/keytabs/kafka.ktab";
@@ -102,7 +102,7 @@ KafkaServer  {
 Client {
     com.sun.security.auth.module.Krb5LoginModule required
   useKeyTab="true"
-  principal="kafka/HOST.fully_qualified@UPPERCASE_REALM"
+  principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"
   serviceName="kafka"
   keyTab="C:/keytabs/kafka.ktab";
 };
@@ -122,15 +122,15 @@ debug="true"
 Now you can try out the SASL_WIN32 kafka driver as updated by zyzil. Please see here.
 For example:
 
-rdkafka_example.exe -P -t SOME_TOPIC -b HOST.fully_qualified:9093 -X security.protocol=SASL_PLAINTEXT -X sasl.kerberos.service.name= kafka/HOST.fully_qualified@UPPERCASE_REALM -X sasl.kerberos.principal=kafka -d security,protocol,broker
+rdkafka_example.exe -P -t SOME_TOPIC -b **_HOST_**.fully_qualified:9093 -X security.protocol=SASL_PLAINTEXT -X sasl.kerberos.service.name= kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM -X sasl.kerberos.principal=kafka -d security,protocol,broker
 
 Useful links:
-1.	https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/security/auth/module/Krb5LoginModule.html
-2.	https://technet.microsoft.com/en-us/library/cc753771(v=ws.11).aspx
-3.	http://serverfault.com/questions/573881/setting-kerberos-ktpass-ktab-all-that-jaas
-4.	http://forums.devx.com/showthread.php?174746-NegotiateStream-can%92t-work-with-Kerberos-NTLM-GSSAPI-over-SASL-(POP3-IMAP-SMTP)
-5.	https://community.hortonworks.com/questions/24853/client-not-found-in-kerberos-database-error.html
-6.	http://www.coastrd.com/c-schannel-smtp
+1. https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/security/auth/module/Krb5LoginModule.html
+1. https://technet.microsoft.com/en-us/library/cc753771(v=ws.11).aspx
+1. http://serverfault.com/questions/573881/setting-kerberos-ktpass-ktab-all-that-jaas
+1. http://forums.devx.com/showthread.php?174746-NegotiateStream-can%92t-work-with-Kerberos-NTLM-GSSAPI-over-SASL-(POP3-IMAP-SMTP)
+1. https://community.hortonworks.com/questions/24853/client-not-found-in-kerberos-database-error.html
+1. http://www.coastrd.com/c-schannel-smtp
 
 
 
