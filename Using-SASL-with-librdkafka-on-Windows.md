@@ -47,7 +47,6 @@ Once the keytabs are created place them in a similar directory where Zookeeper/K
 
 (Description of values)
 https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/security/auth/module/Krb5LoginModule.html
-
   
     Server {  
         com.sun.security.auth.module.Krb5LoginModule required  
