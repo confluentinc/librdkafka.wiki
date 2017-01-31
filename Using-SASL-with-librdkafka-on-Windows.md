@@ -82,6 +82,7 @@ Note: the bold entry is optional and only required if you want to see detailed i
 2.	In the same directory where server.properties file is edit the kafka_server_jaas.conf file so that it has this content:
 
     //For connections to Kafka.
+
     KafkaServer  {  
       com.sun.security.auth.module.Krb5LoginModule required  
       useKeyTab="true"  
