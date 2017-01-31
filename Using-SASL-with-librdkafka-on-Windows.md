@@ -81,7 +81,7 @@ Note: the bold entry is optional and only required if you want to see detailed i
 
 2.	In the same directory where server.properties file is edit the kafka_server_jaas.conf file so that it has this content:
 
-    //For connections to Kafka.
+    //For connections to Kafka.  
     KafkaServer {  
         com.sun.security.auth.module.Krb5LoginModule required   
         useKeyTab="true"  
@@ -91,22 +91,22 @@ Note: the bold entry is optional and only required if you want to see detailed i
         keyTab="C:/keytabs/kafka.ktab";  
     };
 
-
     //For connections to Zookeeper.  
     Client {  
-      com.sun.security.auth.module.Krb5LoginModule required  
-      useKeyTab="true"  
-      principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
-      serviceName="kafka"  
-      keyTab="C:/keytabs/kafka.ktab";  
+        com.sun.security.auth.module.Krb5LoginModule required  
+        useKeyTab="true"  
+        principal="kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
+        serviceName="kafka"  
+        keyTab="C:/keytabs/kafka.ktab";  
     };  
 
 
 5.	Edit the kafka runner batch file (windows\kafka-server-start.bat) to have this:
--Djava.security.auth.login.config="%~dp0../../config/kafka_server_jaas.conf"
+    -Djava.security.auth.login.config="%~dp0../../config/kafka_server_jaas.conf"  
+
 The updated command file should look like this:
 
-set KAFKA_LOG4J_OPTS=-Dlog4j.configuration=file:"%~dp0../../config/log4j.properties" -Dkafka.logs.dir="%Dkafka_logs_dir%" -Djava.security.auth.login.config="%~dp0../../config/kafka_server_jaas.conf" -Dsun.security.krb5.debug=true  
+    set KAFKA_LOG4J_OPTS=-Dlog4j.configuration=file:"%~dp0../../config/log4j.properties" -Dkafka.logs.dir="%Dkafka_logs_dir%" -Djava.security.auth.login.config="%~dp0../../config/kafka_server_jaas.conf" -Dsun.security.krb5.debug=true  
 
 Note: the bold entry is optional and only required if you want to see detailed information from the security module.
 If all works immediately then great, otherwise you  to have a look at the console output with the following modifier in the jaas files (both Zookeeper and Kafka): 
