@@ -52,19 +52,13 @@ https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/securit
 
   
     Server {  
-
         com.sun.security.auth.module.Krb5LoginModule required  
-
         useKeyTab="true"  
-
         principal="zookeeper/**_HOST_**.fully_qualified@UPPERCASE_REALM"  
-
         storeKey="true"  
-
         serviceName="zookeeper"  
-
         keyTab="C:/keytabs/zookeeper.ktab";  
-  
+ 
     };  
 
 
