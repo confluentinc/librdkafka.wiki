@@ -50,7 +50,7 @@ Note that the ktpass utility might not be available on all versions of Windows:
 Once the keytabs are created place them in a similar directory where Zookeeper/Kafka can access them. We will use these local files in the next sections.
 
 
-## Zookeeper config files
+## Zookeeper config files (Optional)
 
 _Note: Zookeeper authentication is optional and not required for client->Kafka cluster authentication._
 
