@@ -45,8 +45,6 @@ authProvider.1=org.apache.zookeeper.server.auth.SASLAuthenticationProvider
 
 jaasLoginRenew=3600000  
 
-
-
 2.	In the same directory where the zoo.cfg file is edit the jaas.conf file so that it has this content:
 
 Description of values: 
@@ -72,6 +70,7 @@ Server {
 
 3.	Edit the zookeeper runner batch file (zkServer.cmd) to have this:
 -Djava.security.auth.login.config="%~dp0../conf/jaas.conf"
+
 The updated command file should look like this:
 
 call %JAVA% "-Dzookeeper.log.dir=%ZOO_LOG_DIR%" "-Dzookeeper.root.logger=%ZOO_LOG4J_PROP%" -Dsun.security.krb5.debug=true -Djava.security.auth.login.config="%~dp0../conf/jaas.conf"  -cp "%CLASSPATH%" %ZOOMAIN% "%ZOOCFG%" %*
