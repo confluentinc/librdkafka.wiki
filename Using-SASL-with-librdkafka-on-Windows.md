@@ -71,7 +71,7 @@ Note: the bold entry is optional and only required if you want to see detailed i
 
 ## Kafka config files
 
-1. Add the following entries (in the Socket Server Settings) to the kafka server config file (server.properties):  
+1.Add the following entries (in the Socket Server Settings) to the kafka server config file (server.properties):  
 
     listeners=SASL_PLAINTEXT://**_HOST_**.fully_qualified:9093  
     security.inter.broker.protocol=SASL_PLAINTEXT  
@@ -79,7 +79,7 @@ Note: the bold entry is optional and only required if you want to see detailed i
     sasl.mechanism=GSSAPI  
 
 
-2. In the same directory where server.properties file is edit the kafka_server_jaas.conf file so that it has this content:
+2.In the same directory where server.properties file is edit the kafka_server_jaas.conf file so that it has this content:
 
     //For connections to Kafka.  
     KafkaServer {  
@@ -101,7 +101,7 @@ Note: the bold entry is optional and only required if you want to see detailed i
     };  
 
 
-3. Edit the kafka runner batch file (windows\kafka-server-start.bat) to have this:
+3.Edit the kafka runner batch file (windows\kafka-server-start.bat) to have this:
     -Djava.security.auth.login.config="%~dp0../../config/kafka_server_jaas.conf"  
 
 The updated command file should look like this:
@@ -113,7 +113,7 @@ Note: the bold entry is optional and only required if you want to see detailed i
 If all works immediately then great, otherwise you  to have a look at the console output with the following modifier in the jaas files (both Zookeeper and Kafka): 
 debug="true"  
 
-4. When you run Kafka process make sure it runs as domain\Kafka_test.
+4.When you run Kafka process make sure it runs as domain\Kafka_test.
 
 
 Now you can try out the SASL_WIN32 kafka driver as updated by @zyzil. Please see here.
