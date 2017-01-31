@@ -81,11 +81,16 @@ Note: the bold entry is optional and only required if you want to see detailed i
 
 ## Kafka config files
 
-1.	Add the following entries (in the Socket Server Settings) to the kafka server config file (server.properties):
-listeners=SASL_PLAINTEXT://**_HOST_**.fully_qualified:9093 
-security.inter.broker.protocol=SASL_PLAINTEXT
-zookeeper.set.acl=true
-sasl.mechanism=GSSAPI
+1.	Add the following entries (in the Socket Server Settings) to the kafka server config file (server.properties):  
+
+listeners=SASL_PLAINTEXT://**_HOST_**.fully_qualified:9093  
+
+security.inter.broker.protocol=SASL_PLAINTEXT  
+
+zookeeper.set.acl=true  
+
+sasl.mechanism=GSSAPI  
+
 
 2.	In the same directory where server.properties file is edit the kafka_server_jaas.conf file so that it has this content:
 //For connections to Kafka.
