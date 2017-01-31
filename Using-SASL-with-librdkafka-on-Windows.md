@@ -12,7 +12,7 @@ Create AD user for Zookeeper/Kafka (the format is AD domain\AD user name):
 •	domain\Kafka_test (say the password is kfk_password)
 
 ### 2.	Create Kerberos principals
-Ask the AD administrator to run (where UPPERCASE_REALM is for example COMPANY.COM):
+Ask the AD administrator to run (where UPPERCASE_REALM is the Kerberos realm for the host - for example COMPANY.COM):
 
     SETSPN -S zookeeper/**_HOST_**@UPPERCASE_REALM domain\Zookeeper_test SETSPN -S zookeeper/**_HOST_**.fully_qualified@UPPERCASE_REALM domain\Zookeeper_test
 
