@@ -101,7 +101,8 @@ Note: the bold entry is optional and only required if you want to see detailed i
     };  
 
 
-3.Edit the kafka runner batch file (windows\kafka-server-start.bat) to have this:
+3.Edit the kafka runner batch file (windows\kafka-server-start.bat) to have this:  
+
     -Djava.security.auth.login.config="%~dp0../../config/kafka_server_jaas.conf"  
 
 The updated command file should look like this:
