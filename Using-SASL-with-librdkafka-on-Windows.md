@@ -4,6 +4,15 @@ For a trivial zookeeper/kafka ensemble/cluster all running on machine: **_HOST_*
 
 _For a Unix-based system (Debian/Ubuntu, RedHat, MacOS/OSX) please follow guide_ [Using SASL with librdkafka](https://github.com/edenhill/librdkafka/wiki/Using-SASL-with-librdkafka/).
 
+## Overview
+Kerberos keytabs (file-based pre-authenticated keys) are created for each broker in the cluster. The client will use SSPI and does not need keytab files. They keytabs are distributed to the broker nodes.
+
+Decide on the following things:
+
+REALM - Your Kerberos realm, typically your operational domain **in upper case**. E.g., YOURDOMAIN.COM.
+HOST - Broker hostname, E.g., broker1. Quantify as necessary. Any casing works.
+DOMAIN - The Windows domain of the broker HOST. E.g. LONDON. Any casing works.
+
 ## AD Administrator setup
 
 ### 1.	Setup AD users
@@ -14,13 +23,13 @@ Create AD user for Zookeeper/Kafka (the format is AD DOMAIN\AD user name):
 •	DOMAIN\Kafka_test (say the password is kfk_password)
 
 ### 2.	Create Kerberos principals
-Ask the AD administrator to run (where UPPERCASE_REALM is the Kerberos realm for the **_HOST_** - for example COMPANY.COM):
+Ask the AD administrator to run:
 
-    SETSPN -S zookeeper/HOST@UPPERCASE_REALM DOMAIN\Zookeeper_test
-    SETSPN -S zookeeper/HOST_FQDN@UPPERCASE_REALM DOMAIN\Zookeeper_test
+    SETSPN -S zookeeper/HOST@REALM DOMAIN\Zookeeper_test
+    SETSPN -S zookeeper/HOST_FQDN@REALM DOMAIN\Zookeeper_test
 
-    SETSPN -S kafka/HOST@UPPERCASE_REALM DOMAIN\Kafka_test
-    SETSPN -S kafka/HOST_FQDN@UPPERCASE_REALM DOMAIN\Kafka_test
+    SETSPN -S kafka/HOST@REALM DOMAIN\Kafka_test
+    SETSPN -S kafka/HOST_FQDN@REALM DOMAIN\Kafka_test
 
 ### 3.	Create Kerberos Keytabs
 https://technet.microsoft.com/en-us/library/cc753771(v=ws.11).aspx
@@ -31,11 +40,11 @@ We will create keytab data for both the simple and fully qualified DOMAIN name o
 
 Note that the ktpass utility might not be available on all versions of Windows:
 
-    ktpass -princ zookeeper/HOST@UPPERCASE_REALM -mapuser DOMAIN\Zookeeper_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass zk_password -out C:\keytabs\zookeeper.ktab
-    ktpass -princ zookeeper/HOST_FQDN@UPPERCASE_REALM -mapuser DOMAIN\Zookeeper_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass zk_password -in C:\keytabs\zookeeper.ktab -out C:\keytabs\zookeeper.ktab
+    ktpass -princ zookeeper/HOST@REALM -mapuser DOMAIN\Zookeeper_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass zk_password -out C:\keytabs\zookeeper.ktab
+    ktpass -princ zookeeper/HOST_FQDN@REALM -mapuser DOMAIN\Zookeeper_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass zk_password -in C:\keytabs\zookeeper.ktab -out C:\keytabs\zookeeper.ktab
 
-    ktpass -princ kafka/HOST@UPPERCASE_REALM -mapuser DOMAIN\Kafka_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass kfk_password -out C:\keytabs\kafka.ktab
-    ktpass -princ kafka/HOST_FQDN@UPPERCASE_REALM -mapuser DOMAIN\Kafka_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass kfk_password -in C:\keytabs\kafka.ktab -out C:\keytabs\kafka.ktab
+    ktpass -princ kafka/HOST@REALM -mapuser DOMAIN\Kafka_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass kfk_password -out C:\keytabs\kafka.ktab
+    ktpass -princ kafka/HOST_FQDN@REALM -mapuser DOMAIN\Kafka_test -crypto RC4-HMAC-NT -ptype KRB5_NT_PRINCIPAL -pass kfk_password -in C:\keytabs\kafka.ktab -out C:\keytabs\kafka.ktab
 
 Once the keytabs are created place them in a similar directory where Zookeeper/Kafka can access them. We will use these local files in the next sections.
 
@@ -55,7 +64,7 @@ https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/securit
     Server {  
         com.sun.security.auth.module.Krb5LoginModule required  
         useKeyTab="true"  
-        principal="zookeeper/HOST_FQDN@UPPERCASE_REALM"  
+        principal="zookeeper/HOST_FQDN@REALM"  
         storeKey="true"  
         serviceName="zookeeper"  
         keyTab="C:/keytabs/zookeeper.ktab";  
@@ -89,7 +98,7 @@ Note: the bold entry is optional and only required if you want to see detailed i
     KafkaServer {  
         com.sun.security.auth.module.Krb5LoginModule required   
         useKeyTab="true"  
-        principal="kafka/HOST_FQDN@UPPERCASE_REALM"  
+        principal="kafka/HOST_FQDN@REALM"  
         storeKey="true"  
         serviceName="kafka"  
         keyTab="C:/keytabs/kafka.ktab";  
@@ -99,7 +108,7 @@ Note: the bold entry is optional and only required if you want to see detailed i
     Client {  
         com.sun.security.auth.module.Krb5LoginModule required  
         useKeyTab="true"  
-        principal="kafka/HOST_FQDN@UPPERCASE_REALM"  
+        principal="kafka/HOST_FQDN@REALM"  
         serviceName="kafka"  
         keyTab="C:/keytabs/kafka.ktab";  
     };  
@@ -124,7 +133,7 @@ debug="true"
 Now you can try out the SASL_WIN32 kafka driver as updated by @zyzil. Please see here.
 For example:
 
-    rdkafka_example.exe -P -t SOME_TOPIC -b HOST_FQDN:9093 -X security.protocol=SASL_PLAINTEXT -X sasl.kerberos.service.name= kafka/HOST_FQDN@UPPERCASE_REALM -X sasl.kerberos.principal=kafka -d security,protocol,broker
+    rdkafka_example.exe -P -t SOME_TOPIC -b HOST_FQDN:9093 -X security.protocol=SASL_PLAINTEXT -X sasl.kerberos.service.name= kafka/HOST_FQDN@REALM -X sasl.kerberos.principal=kafka -d security,protocol,broker
 
 ## Useful links:  
 
