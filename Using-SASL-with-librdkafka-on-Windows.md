@@ -2,7 +2,7 @@
 
 For a trivial zookeeper/kafka ensemble/cluster all running on machine: **_HOST_**, perform the following steps to enable SASL via SSPI.
 
-_For a Debian/Ubuntu system please follow guide_ [Using SASL with librdkafka](https://github.com/edenhill/librdkafka/wiki/Using-SASL-with-librdkafka/_edit).
+_For a Unix-based system (Debian/Ubuntu, RedHat, MacOS/OSX) please follow guide_ [Using SASL with librdkafka](https://github.com/edenhill/librdkafka/wiki/Using-SASL-with-librdkafka/_edit).
 
 ## AD Administrator setup
 
