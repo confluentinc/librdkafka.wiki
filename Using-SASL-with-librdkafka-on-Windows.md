@@ -14,9 +14,9 @@ Create AD user for Zookeeper/Kafka (the format is AD domain\AD user name):
 ### 2.	Create Kerberos principals
 Ask the AD administrator to run (where UPPERCASE_REALM is for example COMPANY.COM):
 
-    •	SETSPN -S zookeeper/**_HOST_**@UPPERCASE_REALM domain\Zookeeper_test SETSPN -S zookeeper/**_HOST_**.fully_qualified@UPPERCASE_REALM domain\Zookeeper_test
+    SETSPN -S zookeeper/**_HOST_**@UPPERCASE_REALM domain\Zookeeper_test SETSPN -S zookeeper/**_HOST_**.fully_qualified@UPPERCASE_REALM domain\Zookeeper_test
 
-    •	SETSPN -S kafka/**_HOST_**@UPPERCASE_REALM domain\Kafka_test SETSPN -S kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM domain\Kafka_test
+    SETSPN -S kafka/**_HOST_**@UPPERCASE_REALM domain\Kafka_test SETSPN -S kafka/**_HOST_**.fully_qualified@UPPERCASE_REALM domain\Kafka_test
 
 ### 3.	Create Kerberos Keytabs
 https://technet.microsoft.com/en-us/library/cc753771(v=ws.11).aspx
