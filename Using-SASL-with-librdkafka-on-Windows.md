@@ -12,7 +12,7 @@ Create AD user for Zookeeper/Kafka (the format is AD domain\AD user name):
 •	domain\Kafka_test (say the password is kfk_password)
 
 ### 2.	Create Kerberos principals
-Ask the AD administrator to run (where UPPERCASE_REALM is the Kerberos realm for the host - for example COMPANY.COM):
+Ask the AD administrator to run (where UPPERCASE_REALM is the Kerberos realm for the **_HOST_** - for example COMPANY.COM):
 
     SETSPN -S zookeeper/**_HOST_**@UPPERCASE_REALM domain\Zookeeper_test SETSPN -S zookeeper/**_HOST_**.fully_qualified@UPPERCASE_REALM domain\Zookeeper_test
 
@@ -40,7 +40,8 @@ Once the keytabs are created place them in a similar directory where Zookeeper/K
 
 1.	Add the following entries (at the end of the file) to the zookeeper config file (zoo.cfg):
 
-    authProvider.1=org.apache.zookeeper.server.auth.SASLAuthenticationProvider  
+    authProvider.1=org.apache.zookeeper.server.auth.SASLAuthenticationProvider
+
     jaasLoginRenew=3600000  
 
 2.	In the same directory where the zoo.cfg file is edit the jaas.conf file so that it has this content:
