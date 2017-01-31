@@ -38,12 +38,12 @@ Once the keytabs are created place them in a similar directory where Zookeeper/K
 
 ## Zookeeper config files
 
-1. Add the following entries (at the end of the file) to the zookeeper config file (zoo.cfg):
+1.Add the following entries (at the end of the file) to the zookeeper config file (zoo.cfg):
 
     authProvider.1=org.apache.zookeeper.server.auth.SASLAuthenticationProvider
     jaasLoginRenew=3600000  
 
-2. In the same directory where the zoo.cfg file is edit the jaas.conf file so that it has this content:
+2.In the same directory where the zoo.cfg file is edit the jaas.conf file so that it has this content:
 
 (Description of values)
 https://docs.oracle.com/javase/7/docs/jre/api/security/jaas/spec/com/sun/security/auth/module/Krb5LoginModule.html
