@@ -108,9 +108,11 @@ The updated command file should look like this:
 
     set KAFKA_LOG4J_OPTS=-Dlog4j.configuration=file:"%~dp0../../config/log4j.properties" -Dkafka.logs.dir="%Dkafka_logs_dir%" -Djava.security.auth.login.config="%~dp0../../config/kafka_server_jaas.conf" -Dsun.security.krb5.debug=true  
 
-Note: the bold entry is optional and only required if you want to see detailed information from the security module.
+Note: the bold entry is optional and only required if you want to see detailed information from the security module.  
+
 If all works immediately then great, otherwise you  to have a look at the console output with the following modifier in the jaas files (both Zookeeper and Kafka): 
-debug="true"
+debug="true"  
+
 6.	When you run Kafka process make sure it runs as domain\Kafka_test.
 
 
