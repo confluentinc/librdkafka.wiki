@@ -34,7 +34,7 @@ Answer the questions accordingly:
 #2. Configure Kafka broker for SASL
 
 Follow instructions here:
-http://docs.confluent.io/2.0.1/kafka/sasl.html
+http://docs.confluent.io/current/kafka/sasl.html
 
 
 #3. Create client principal and keytab on Kerberos server
