@@ -118,3 +118,8 @@ For the consumer: treat `message->payload == NULL` as tombstone.
   * librdkafka does not really log anything unless there are errors. Logs are logged through the log_cb which defaults to a stderr writer, there is also a builtin syslog writer you can configure with set_log_cb(). If you want to get librdkafka to log stuff even though there are no errors you can enable debugging by setting the debug config property to e.g. topic,broker.
  4. Is there any provision to give your own log file path to librdkafka?
   * If you want to log to a file you need to implement your own log_cb, which is simple enough to do, just implement the log_cb interface and pass your function reference to set_log_cb.
+
+### How do I change the topic configuration?
+
+You can only set the topic configuration once per client instance, namely in your first call to rd_kafka_topic_new().
+More info: https://github.com/edenhill/librdkafka/issues/1032#issuecomment-276750971
