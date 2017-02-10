@@ -122,4 +122,12 @@ For the consumer: treat `message->payload == NULL` as tombstone.
 ### How do I change the topic configuration?
 
 You can only set the topic configuration once per client instance, namely in your first call to rd_kafka_topic_new().
-More info: https://github.com/edenhill/librdkafka/issues/1032#issuecomment-276750971
+
+Topic config, as supplied to (the first call to) rd_kafka_topic_new() for a specific topic is local to that topic for the remainder of that rd_kafka_t instance's lifetime.
+That means that only the properties from conf1 will be used in the following example:
+```
+rd_kafka_topic_new(rk, "topic1", conf1);
+rd_kafka_topic_new(rk, "topic1", conf2);
+```
+
+Topics are local to their rd_kafka_t instance and not shared between them in any way.
