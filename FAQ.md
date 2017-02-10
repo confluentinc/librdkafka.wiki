@@ -108,3 +108,13 @@ For the producer: simply pass NULL for the value/payload pointer in the `..produ
 
 For the consumer: treat `message->payload == NULL` as tombstone.
 
+### Logging and logs
+
+ 1. Where does librdkafka log?
+  * That's up to you, see rd_kafka_conf_set_log_cb. The default is a stderr logger.
+ 2. Even though I have log_level set to DEBUG i dont see anything on stdout /stderr?
+  * log_level is 6 (info) by default (anything but debug) but is automatically raised to 7 (debug) when debugging is enabled. So it serves the reverse purpose: to filter out higher-leveled logs. There is really very little use for it.
+ 3. I'm not seeing any logs
+  * librdkafka does not really log anything unless there are errors. Logs are logged through the log_cb which defaults to a stderr writer, there is also a builtin syslog writer you can configure with set_log_cb(). If you want to get librdkafka to log stuff even though there are no errors you can enable debugging by setting the debug config property to e.g. topic,broker.
+ 4. Is there any provision to give your own log file path to librdkafka?
+  * If you want to log to a file you need to implement your own log_cb, which is simple enough to do, just implement the log_cb interface and pass your function reference to set_log_cb.
