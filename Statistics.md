@@ -6,6 +6,8 @@ The stats are provided as a JSON object string.
 
 ## General structure
 
+All fields that contain sizes are are in bytes unless otherwise noted.
+
 ```
 {
  <Top-level fields>
