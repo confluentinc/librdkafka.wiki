@@ -77,7 +77,7 @@ toppars | object | | Partitions handled by this broker handle. Key is "topic-par
 
 ## Window stats
 
-Rolling window statistics
+Rolling window statistics. The values are in microseconds.
 
 Field | Type | Example | Description
 ----- | ---- | ------- | -----------
