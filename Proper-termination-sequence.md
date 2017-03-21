@@ -5,16 +5,16 @@ cleanly closing network connections, terminating internal threads, etc.
 
 ## General
 
-All non-handle (C: rd_kafka_t, C++: Consumer,KafkaConsumer,Producer) objects related to a handle, such as topic objects, messages, topic_partition_t, TopicPartition, events, etc, **MUST** be destroyed/deleted prior to destroying or closing the handle.
+All objects except for the handle (C: rd_kafka_t, C++: Consumer,KafkaConsumer,Producer), such as topic objects, messages, topic_partition_t, TopicPartition, events, etc, **MUST** be destroyed/deleted prior to destroying or closing the handle.
 
-For C:
+For C, make sure the following objects are destroyed prior to calling rd_kafka_consumer_close() or rd_kafka_destroy():
  * rd_kafka_message_t
  * rd_kafka_topic_t
  * rd_kafka_topic_partition_t
  * rd_kafka_topic_partition_list_t
  * rd_kafka_event_t
 
-For C++:
+For C++ make sure the following objects are deleted prior to calling ::close() or delete on the Consumer, KafkaConsumer or Producer handle:
  * Message
  * Topic
  * TopicPartition
