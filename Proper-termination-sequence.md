@@ -3,6 +3,23 @@ librdkafka is asynchronous in its nature and performs most operation in its back
 It simply tells librdkafka to decommission the provided instance but it will take some time in doing so;
 cleanly closing network connections, terminating internal threads, etc.
 
+## General
+
+All non-handle (C: rd_kafka_t, C++: Consumer,KafkaConsumer,Producer) objects related to a handle, such as topic objects, messages, topic_partition_t, TopicPartition, events, etc, **MUST** be destroyed/deleted prior to destroying or closing the handle.
+
+For C:
+ * rd_kafka_message_t
+ * rd_kafka_topic_t
+ * rd_kafka_topic_partition_t
+ * rd_kafka_topic_partition_list_t
+ * rd_kafka_event_t
+
+For C++:
+ * Message
+ * Topic
+ * TopicPartition
+ * Event
+
 
 ## High-level KafkaConsumer
 
