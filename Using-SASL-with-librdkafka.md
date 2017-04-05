@@ -4,7 +4,7 @@ For Windows please follow the guide [SASL via SSPI (Windows)](https://github.com
 *Note: librdkafka must be built with SASL support (which is enabled by default if libsasl2-dev is installed at buildtime). You can query librdkafka for enabled feattures by getting the `builtin.features` configuration property.*
 
 
-#Overview
+# Overview
 
 Kerberos keytabs (file-based pre-authenticated keys) are created for each broker in the cluster as well as for each client.
 They keytabs are distributed to the broker and client nodes respectively.
@@ -17,7 +17,7 @@ Decide on the following things:
  * CLIENT_NAME - Client name, e.g., "kafkaclient".
  * CLIENT_HOST - Client hostname, i.e., where the client application runs, e.g., `client1`. Quantify as necessary.
 
-#1. Set up Kerberos
+# 1. Set up Kerberos
 
 *NOTE: I strongly suggest reading Ubuntu's [Kerberos guide](https://help.ubuntu.com/community/Kerberos).*
 
@@ -31,13 +31,13 @@ Answer the questions accordingly:
  * `Administrative server for your Kerberos realm`: insert your KDC_HOST
 
 
-#2. Configure Kafka broker for SASL
+# 2. Configure Kafka broker for SASL
 
 Follow instructions here:
 http://docs.confluent.io/current/kafka/sasl.html
 
 
-#3. Create client principal and keytab on Kerberos server
+# 3. Create client principal and keytab on Kerberos server
 
 ````
 # kadmin.local -q 'addprinc -randkey ${CLIENT_NAME}/${CLIENT_HOST}@{REALM}'
@@ -47,11 +47,11 @@ http://docs.confluent.io/current/kafka/sasl.html
 Securely copy the /etc/security/keytabs/${CLIENT_NAME}.keytab file to the ${CLIENT_HOST}, preferably in the same location. Set up permissions to secure the file accordingly, make sure the user that will run the Kafka client has access to read the keytab file.
 
 
-#4. Install SASL modules on client host
+# 4. Install SASL modules on client host
 
 `sudo apt-get install libsasl2-modules-gssapi-mit`
 
-#5. Configure Kafka client on client host
+# 5. Configure Kafka client on client host
 
 The configuration listed below are standard librdkafka configuration properties (see [CONFIGURATION.md](https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md)), how these are actually set in a librdkafka based client depends on the application, for instance [kafkacat](https://github.com/edenhill/kafkacat) uses `-X <prop>=<val>` command line arguments.
 
@@ -70,7 +70,7 @@ sasl.kerberos.principal=${CLIENT_NAME}/${CLIENT_HOST}
 ````
 **NOTE**: Make sure to replace $... with the appropriate values above.
 
-#6. Try it
+# 6. Try it
 
 **NOTE**: The `${BROKER_HOST}` must exactly match the hostname part of the broker's principal. E.g., make sure to connect to broker `abc123` if the Kerberos principal is `kafka/abc123@YOURDOMAMIN.COM`.
 
@@ -78,6 +78,6 @@ sasl.kerberos.principal=${CLIENT_NAME}/${CLIENT_HOST}
 # kafkacat -b ${BROKER_HOST} -L -X security.protocol=SASL_PLAINTEXT -X sasl.kerberos.keytab=/etc/security/keytabs/${CLIENT_NAME}.keytab -X sasl.kerberos.principal=${CLIENT_NAME}/${CLIENT_HOST}
 ````
 
-##Hint
+## Hint
 
  * If you are running kdc on a non-standard port or using a non-standard config file, make sure to export KRB5_KDC_PROFILE=/path/to/kdc.conf and possibly also KRB5_CONFIG=/path/to/krb5.conf
