@@ -142,7 +142,7 @@ For example:
 
 Here is a sample output from a successful demonstration of running the above. Note the bold sections:
 
-***
+```
 LOG-7-BRKMAIN: :0/internal: Enter main broker thread  
 LOG-7-BROKER: sasl_plaintext://HOST_FQDN:9093/bootstrap: Added new broker with NodeId -1  
 LOG-7-STATE: :0/internal: Broker changed state INIT -> UP  
@@ -187,7 +187,7 @@ LOG-7-TOPBRK: sasl_plaintext://HOST_FQDN:9093/1: Topic **SOME_TOPIC** [0]: joini
 LOG-7-SEND: sasl_plaintext://HOST_FQDN:9093/1: Sent ProduceRequest (v1, 96 bytes @ 0, CorrId 5)  
 LOG-7-RECV: sasl_plaintext://HOST_FQDN:9093/1: **Received ProduceResponse** (v1, 38 bytes, CorrId 5, rtt 140.00ms)  
 
-***
+```
 
 
 ## Useful links:  
