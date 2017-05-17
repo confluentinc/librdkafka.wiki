@@ -9,4 +9,4 @@ Permanent errors are handled in different ways:
 
 This means that a producer application should be calling `rd_kafka_poll()` every now and then, and a consumer application should both consume messages and call `rd_kafka_poll()` every now and then.
 
-If using the new **high-level KafkaConsumer** an application should call `rd_kafka_poll_set_consumer()` after creating the CONSUMER instance to automatically redirect all events to the single `rd_kafka_consumer_poll()` queue endpoint.
+If using the new **high-level KafkaConsumer** an application should call `rd_kafka_poll_set_consumer()` after creating the CONSUMER instance to automatically redirect all events to the single `rd_kafka_consumer_poll()` queue endpoint. You still need to use an error callback in this case to get global errors.
