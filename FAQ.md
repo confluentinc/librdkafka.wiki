@@ -134,6 +134,7 @@ There are a number of possible reasons, in order of how common they are:
 
 Since a TCP close can't signal why the remote peer closed the connection there is no way for the client to know what went wrong. If the disconnect logs are getting annoying and the admin deems they are caused by the idle connection reaper, the `log.connection.close` client configuration property can be set to `false` to silence *all* spontaneous disconnect logs.
 
+**NOTE**: Whenever a connection is closed for whatever reason, librdkafka will automatically reconnect after `reconnect.backoff.jitter.ms` (default 500ms).
 
 ### How do I change the topic configuration?
 
