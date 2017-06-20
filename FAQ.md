@@ -119,6 +119,22 @@ For the consumer: treat `message->payload == NULL` as tombstone.
  4. Is there any provision to give your own log file path to librdkafka?
   * If you want to log to a file you need to implement your own log_cb, which is simple enough to do, just implement the log_cb interface and pass your function reference to set_log_cb.
 
+### Why am I seeing `Receive failed: Disconnected`?
+
+If the remote peer, typically the broker (but could also be an active TCP gateway of some kind), closes the connection you'll see a log message like this:
+
+`%3|1500588440.537|FAIL|rdkafka#producer-1| 10.255.84.150:9092/1: Receive failed: Disconnected`
+
+There are a number of possible reasons, in order of how common they are:
+ * Broker's idle connection reaper closes the connection due to inactivity. This is controlled by the **broker** configuration property `connections.max.idle.ms` and defaults to 10 minutes. This is by far the most common reason for spontaneous disconnects.
+ * The client sent an unsupported protocol request; see [Broker version compatibility](https://github.com/edenhill/librdkafka/wiki/Broker-version-compatibility). This is considered a configuration error on the client. The broker should log an exception explaining why the connection was closed, see the broker logs.
+ * The client sent a malformed protocol request; this is an indication of a bug in the client. The broker should log an exception explaining why the connection was closed, see the broker logs.
+ * The broker is in an invalid state. The broker should log an exception explaining why the connection was closed, see the broker logs.
+ * TCP gateway/load-balancer/firewall session timeout. Try enabling TCP keep-alives on the client by setting `socket.keepalive.enable=true`.
+
+Since a TCP close can't signal why the remote peer closed the connection there is no way for the client to know what went wrong. If the disconnect logs are getting annoying and the admin deems they are caused by the idle connection reaper, the `log.connection.close` client configuration property can be set to `false` to silence *all* spontaneous disconnect logs.
+
+
 ### How do I change the topic configuration?
 
 You can only set the topic configuration once per client instance, namely in your first call to rd_kafka_topic_new().
