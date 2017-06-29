@@ -5,7 +5,7 @@ this means that any existing applications dynamically linked with librdkafka wil
 
 This page serves as a simple HOWTO guide.
 
-Also see [Deploying SSL for Kafka](https://cwiki.apache.org/confluence/display/KAFKA/Deploying+SSL+for+Kafka)
+Also see [Deploying SSL for Kafka](http://kafka.apache.org/documentation.html#security_ssl)
 
 
 ## Prerequisites
