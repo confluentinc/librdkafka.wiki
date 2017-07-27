@@ -148,3 +148,16 @@ rd_kafka_topic_new(rk, "topic1", conf2);
 ```
 
 Topics are local to their rd_kafka_t instance and not shared between them in any way.
+
+### Number of broker TCP connections
+
+librdkafka will attempt connect to all brokers specified in the `bootstrap.servers` (or `metadata.broker.list`) configuration property.
+Upon the first connection the broker will be queried for the full list of brokers in the cluster, this is called a Metadata request, and librdkafka will then connect to all brokers returned in the Metadata response - the full set of brokers in the cluster.
+
+The initial bootstrap broker connections will only be used for Metadata queries, unless the hostname and port of a bootstrap broker exactly matches the hostname and port of a broker returned in the Metadata response (this is the `advertised.listeners` broker configuration property), in which case the bootstrap broker connection will be associated with that broker's broker id and used for the full protocol set (such as producing or consuming).
+
+The worst case number of connections made by librdkafka is: `cnt(bootstrap.servers) + cnt(brokers in Metadata response)` and this happens if the bootstrap server hostnames and ports don't match the Metadata response.
+
+The best case number of connections is `cnt(brokers in Metadata response)` if all the bootstrap.server hostnames and ports exactly match the brokers in the Metadata response.
+
+librdkafka will attempt to connect to all brokers it knows about (through bootstrap or Metadata) and will reconnect and retry forever.
