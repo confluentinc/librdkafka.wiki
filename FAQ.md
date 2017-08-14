@@ -136,6 +136,14 @@ Since a TCP close can't signal why the remote peer closed the connection there i
 
 **NOTE**: Whenever a connection is closed for whatever reason, librdkafka will automatically reconnect after `reconnect.backoff.jitter.ms` (default 500ms).
 
+### Connecting to IPv6 addresses: `Connect to ipv6#[::1]:9092 failed: Connection refused`
+
+librdkafka will use the system resolver to resolve the broker hostname. On some systems, OSX in particular, the localhost entry in `/etc/hosts` resolves both to an IPv4 and IPv6 address, so librdkafka will, in a round-robin fashion, attempt to connect to all addresses the hostname resolves to.
+If the broker is only listening to the IPv4 address then the clients connection attempt to the IPv6 address will fail.
+
+To limit the address families the clients connects to, set the `broker.address.family` configuration property to `v4` or `v6`.
+
+
 ### How do I change the topic configuration?
 
 You can only set the topic configuration once per client instance, namely in your first call to rd_kafka_topic_new().
