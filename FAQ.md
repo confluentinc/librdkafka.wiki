@@ -46,6 +46,17 @@ If the current controller broker is also partition leader for one or more partit
 
 librdkafka pre-fetches messages to an internal queue (so that `consume()` or `consumer_poll()` is instantaneous) and when there are no new messages available to fetch for the given topics+partitions the Fetch request will block on the broker for `fetch.wait.max.ms`. This property defaults to 100ms which will thus cause 10 wake-ups per second in the case where there are no new messages - which will increase the CPU usage somewhat. This increased processing typically does not matter (since the consumer will be idle anyway) but it can be mitigated by increasing `fetch.wait.max.ms`. Do note though that this will block that entire broker connection for that long, preventing metadata requests, commits, etc, from being sent until the Fetch request returns empty-handed after that long.
 
+### Explain the consumer's memory usage to me
+
+Messages are fetched in batches from the broker (the batch size is determined by the producer) and since librdkafka strives for performance it will avoid copying the message payload unless necessary. To that end a message_t object is allocated for each message, holding its metadata, but the message's payload/value is referenced from a single zero-copy receive buffer, and that buffer is only freed when all message objects pointing to it are destroyed.
+However, the `queued.max.messages.kbytes` accounts for the size of the message objects (with referenced memory), when a message is destroyed (but the underlying buffer isn't) that space is decremented from the queued.max.messages.kbytes meter, allowing new messages to be fetched.
+That is probably the reason why you are seeing an **increase** in memory usage when you **destroy** messages, which is of course counter-intuitive.
+
+The default settings of librdkafka is optimized for the normal stream case and will aggressively prefetch messages, but if your application is pausing, seeking or processing messages slowly that pre-fetch buffer is not of much use and should be decreased. For this purpose, try adjusting `queued.min.messages` and `fetch.message.max.bytes` downwards.
+
+You may also enable [statistics](https://github.com/edenhill/librdkafka/wiki/Statistics) and monitoring the partition's `fetchq` metric.
+
+
 
 ## Producer
 
