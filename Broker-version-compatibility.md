@@ -1,7 +1,7 @@
 librdkafka supports all released Apache Kafka broker versions since 0.8.0.0.0, but not all features may be available on all broker versions since some features rely on newer broker functionality.
 
 **Current default:**
- * `api.version.request=false`
+ * `api.version.request=true`  (**CHANGED to true in librdkafka v0.11.0**)
  * `broker.version.fallback=0.9.0.0`
 
 Depending on what broker version you are using, please configure your librdkafka based client as follows:
@@ -9,6 +9,7 @@ Depending on what broker version you are using, please configure your librdkafka
 Broker version >= 0.10.0.0 (or trunk)
 =====================================
 
+(this is the default value)
 ```
 api.version.request=true
 ```
@@ -18,7 +19,7 @@ Broker versions 0.9.0.x
 =======================
 
 ```
-api.version.request=false   # default, not need to set (yet)
+api.version.request=false
 broker.version.fallback=0.9.0.x  (the exact 0.9.0.. version you are using)
 ```
 
@@ -26,7 +27,7 @@ Broker versions 0.8.x.y
 =======================
 
 ```
-api.version.request=false   # default, not need to set (yet)
+api.version.request=false
 broker.version.fallback=0.8.x.y  (your exact 0.8... broker version)
 ```
 
@@ -43,9 +44,6 @@ To alleviate this situation librdkafka adds three new configuration properties:
 
 *Note: These properties applies per broker.*
 
-The API version query is currently disabled by default (`api.version.request=false`) in librdkafka (as of May 2016) due to the afforementioned bug in broker version 0.9.0.0 & 0.9.0.1.
-
-
-**NOTE**: As more users move to broker version >= 0.10.0.0 the default value of `api.version.request` will be changed to `true` in librdkafka. Please read future release notes to know when this happens since it will affect users of <0.10.0 brokers.
+The API version query was disabled by default (`api.version.request=false`) in librdkafka up to and including v0.9.5 due to the afforementioned bug in broker version 0.9.0.0 & 0.9.0.1, but was changed to `true` in librdkafka v0.11.0.
 
 
