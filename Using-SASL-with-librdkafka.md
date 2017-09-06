@@ -6,8 +6,6 @@ For Windows please follow the guide [SASL via SSPI (Windows)](https://github.com
 
 # Kerberos GSSAPI
 
-## Overview
-
 Kerberos keytabs (file-based pre-authenticated keys) are created for each broker in the cluster as well as for each client.
 They keytabs are distributed to the broker and client nodes respectively.
 
