@@ -4,7 +4,7 @@ For Windows please follow the guide [SASL via SSPI (Windows)](https://github.com
 *Note: librdkafka must be built with SASL support (which is enabled by default if libsasl2-dev is installed at buildtime). You can query librdkafka for enabled feattures by getting the `builtin.features` configuration property.*
 
 
-# Kerberos GSSAPI
+# Kerberos (GSSAPI)
 
 Kerberos keytabs (file-based pre-authenticated keys) are created for each broker in the cluster as well as for each client.
 They keytabs are distributed to the broker and client nodes respectively.
