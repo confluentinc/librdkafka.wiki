@@ -15,6 +15,9 @@ The `Consumer` class is the **legacy simple consumer** that works with any broke
  * **C**: `rd_kafka_consume_start()` et.al.
  * **C++**: `Consumer` class
 
+This API is deprecated but there is no plan to remove it, please see the `rd_kafka_assign()` or `KafkaConsumer::assign()` API for a more modern alternative.
+
+
 ### What is a high-level balanced consumer?
 The `KafkaConsumer` class is the new high-level balanced consumer which requires broker version >= 0.9, the subscribed topics and partitions are assigned to the memmbers in a consumer group so that only one consumer may consume messages from a single partition at any time.
 
@@ -56,6 +59,22 @@ The default settings of librdkafka is optimized for the normal stream case and w
 
 You may also enable [statistics](https://github.com/edenhill/librdkafka/wiki/Statistics) and monitoring the partition's `fetchq` metric.
 
+
+### How are partitions fetched?
+
+Each broker connection is handled by its own thread, and each such thread has a partition fetcher that serves the assigned partitions for that broker. While there will only be at most one outstanding Fetch request for a single broker connection, other broker connections may have outstanding Fetch requests as well.
+
+An assigned partition is included in the Fetch request if:
+ * it has a valid fetch offset (i.e., not currently acquiring a committed offset or a logical offset lookup (e.g., `earliest`)), and
+ * the partition's fetch queue, or the queue it has been forwarded to (a single global fetchq when using the high-level KafkaConsumer or having called `rd_kafka_poll_set_consumer()`), has less than `queued.min.messages` enqueued, and
+ * the same queue has less than `queued.max.message.kbytes` enqueued, and
+ * the partition is not backed off (`fetch.error.backoff.ms` after reaching end of partition or an error).
+
+The broker will add messages to the Fetch response in the order the partitions were requested until there are no more messages for the requested partitions, or the maximum requested size (`fetch.message.max.bytes`) or  maximum response size is exceeded.
+To provide fairness the order in which the partitions are added to the Fetch request is round-robin.
+As the client parses the Fetch response the messages are appended to the partition queues (or forwarded-to global queue, see above) in the order they were returned from the broker, this means that all messages for partition A are appended, then partition B, then partition C, and so on.
+
+The per-partition fetch decision logic can be seen in detail in [rd_kafka_toppar_fetch_decide()](https://github.com/edenhill/librdkafka/blob/master/src/rdkafka_partition.c#L1673).
 
 
 ## Producer
