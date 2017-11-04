@@ -11,7 +11,7 @@ The various rdkafka tools, such as `rdkafka_example` and [kafkacat](https://gith
 
 ## Configuration properties
 
-* `auto.commit.enable` - If true (default), periodically commit offset of the last message handed to the application. This commited offset will be used when the process restarts to pick up where it left off. If false, the application will manually have to call `rd_kafka_offset_store()` to store an offset (optional).
+* `enable.auto.commit` - If true (default), periodically commit offset of the last message handed to the application. This committed offset will be used when the process restarts to pick up where it left off. If false, the application will manually have to call `rd_kafka_offset_store()` to store an offset (optional).
 * `auto.commit.interval.ms` - The frequency in milliseconds that the consumer offsets are commited (written) to offset storage.
 
 
