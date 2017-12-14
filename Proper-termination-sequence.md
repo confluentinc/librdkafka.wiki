@@ -13,12 +13,14 @@ For C, make sure the following objects are destroyed prior to calling rd_kafka_c
  * rd_kafka_topic_partition_t
  * rd_kafka_topic_partition_list_t
  * rd_kafka_event_t
+ * rd_kafka_queue_t
 
 For C++ make sure the following objects are deleted prior to calling ::close() or delete on the Consumer, KafkaConsumer or Producer handle:
  * Message
  * Topic
  * TopicPartition
  * Event
+ * Queue
 
 
 ## High-level KafkaConsumer
