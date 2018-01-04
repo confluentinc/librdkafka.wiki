@@ -79,6 +79,10 @@ The per-partition fetch decision logic can be seen in detail in [rd_kafka_toppar
 
 ## Producer
 
+### Why does `rd_kafka_produce()` always seem to succeed, even if there is a problem connecting to the Kafka brokers?
+
+Because librdkafka has put your message on its outbound queue and will try to recover from the error for `message.timeout.ms` before reporting failure. Delivery failures are reported asynchronously; meanwhile your program can be notified (also asynchronously) about connection issues if it registers an error callback.
+
 ### Why is there no sync produce() interface?
 Because synchronous producing is a performance killer and scales very poorly, it is effectively bound by network and broker latency. If the round-trip to produce a message is 2ms the maximum achievable rate is 500 messages per second.
 In scenarios where the broker or network is getting slower for whatever reason this rate decreases even more, possibly causing backpressure in the application affecting the upstream data source.
