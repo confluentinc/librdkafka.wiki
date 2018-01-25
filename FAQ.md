@@ -19,7 +19,7 @@ This API is deprecated but there is no plan to remove it, please see the `rd_kaf
 
 
 ### What is a high-level balanced consumer?
-The `KafkaConsumer` class is the new high-level balanced consumer which requires broker version >= 0.9, the subscribed topics and partitions are assigned to the memmbers in a consumer group so that only one consumer may consume messages from a single partition at any time.
+The `KafkaConsumer` class is the new high-level balanced consumer which requires broker version >= 0.9, the subscribed topics and partitions are assigned to the members in a consumer group so that only one consumer may consume messages from a single partition at any time.
 
  * **C**: `rd_kafka_subscribe()`, `rd_kafka_assign()`, et.al.
  * **C++**: `KafkaConsumer` class
@@ -146,7 +146,7 @@ For the consumer: treat `message->payload == NULL` as tombstone.
 
  1. Where does librdkafka log?
   * That's up to you, see rd_kafka_conf_set_log_cb. The default is a stderr logger.
- 2. Even though I have log_level set to DEBUG i dont see anything on stdout /stderr?
+ 2. Even though I have log_level set to DEBUG I don't see anything on stdout /stderr?
   * log_level is 6 (info) by default (anything but debug) but is automatically raised to 7 (debug) when debugging is enabled. So it serves the reverse purpose: to filter out higher-leveled logs. There is really very little use for it.
  3. I'm not seeing any logs
   * librdkafka does not really log anything unless there are errors. Logs are logged through the log_cb which defaults to a stderr writer, there is also a builtin syslog writer you can configure with set_log_cb(). If you want to get librdkafka to log stuff even though there are no errors you can enable debugging by setting the debug config property to e.g. topic,broker.
