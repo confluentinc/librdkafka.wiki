@@ -45,6 +45,17 @@ If you need special configuration for a sub-set of your topics you will need to 
 
 If the current controller broker is also partition leader for one or more partitions that the consumer is fetching from, an outstanding FetchRequest will block sub-sequent OffsetCommitRequests queued on the same connection for up to `fetch.wait.max.ms`. This is only a problem if no new messages are arriving at the partition. The workaround is to decrease `fetch.wait.max.ms` (default 100ms).
 
+### Why committing each message is slow
+
+Even when asynchronously committing offsets for each processed message, the OffsetCommit request-response round-trip times will quite quickly build up a queue of OffsetCommitRequests waiting in-queue or in-flight to be processed and responded to by the broker.
+When this queue grows large enough the latency to make it through the queue is higher than the request timeout (`socket.timeout.ms`, def 60s) and these requests will start failing with `Local: Timed out`. Even if it does not come to that it still risks slowing down the consume rate if it is fetching messages from the same broker, due to the fact that a blocking FetchRequest will block sub-sequently queued OffsetCommitRequests, and vice versa.
+
+The underlying problem is that the consumption and processing rate is higher than the commit rate, which inevitably leads to these queue build ups.
+
+- Do you need to commit per message? If using async commits and the commit fails for whatever reason (such as timeout on queue!) that commit is still lost.  If you really need per-message commits you probably want sync commits as well, but that will really slow things down, see FAQ item just above.
+- What about not committing every message, but every say 100? or 1000? Whatever it takes to make the broker keep up with the commits. This is what the default auto offset committer does, but based on on the `auto.commit.interval.ms` time interval.
+- There are actually two layers of offset commit, first there is the offset store (`offset_store()`, `store_offsets()`, etc) that **locally stores** (in memory) the offset to be committed, then there's the actual commit which commits the stored offset to the broker. An alternative is thus to explicitly `store()` each message's offset after processing but then relying on the auto offset committer to actually commit the offsets for you. Use `enable.auto.offset.store=false` to disable automatic offset store (which is by default done prior to your processing).
+
 ### My otherwise idle consumer is taking 1-2% CPU
 
 librdkafka pre-fetches messages to an internal queue (so that `consume()` or `consumer_poll()` is instantaneous) and when there are no new messages available to fetch for the given topics+partitions the Fetch request will block on the broker for `fetch.wait.max.ms`. This property defaults to 100ms which will thus cause 10 wake-ups per second in the case where there are no new messages - which will increase the CPU usage somewhat. This increased processing typically does not matter (since the consumer will be idle anyway) but it can be mitigated by increasing `fetch.wait.max.ms`. Do note though that this will block that entire broker connection for that long, preventing metadata requests, commits, etc, from being sent until the Fetch request returns empty-handed after that long.
