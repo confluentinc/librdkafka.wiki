@@ -114,7 +114,7 @@ desired | bool | | Partition is explicitly desired by application
 unknown | bool | | Partition not seen in topic metadata from broker
 msgq_cnt | int gauge | | Number of messages waiting to be produced in first-level queue
 msgq_bytes | int gauge | | Number of bytes in msgq_cnt
-xmit_msgq | int gauge | | Number of messages ready to be produced in transmit queue
+xmit_msgq_cnt | int gauge | | Number of messages ready to be produced in transmit queue
 xmit_msgq_bytes | int gauge | | Number of bytes in xmit_msgq
 fetchq_cnt | int gauge | | Number of pre-fetched messages in fetch queue
 fetchq_size | int gauge | | Bytes in fetchq
