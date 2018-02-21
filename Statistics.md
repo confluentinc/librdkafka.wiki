@@ -40,6 +40,7 @@ msg_size | int gauge | | Current total size of messages in instance queues
 msg_max | int | | Threshold: maximum number of messages allowed
 msg_size_max | int | | Threshold: maximum total size of messages allowed
 simple_cnt | int gauge | | Internal tracking of legacy vs new consumer API state
+metadata_cache_cnt | int gauge | | Number of topics in the metadata cache.
 brokers | object | | Dict of brokers, key is broker name, value is object. See **brokers** below
 topics | object | | Dict of topics, key is topic name, value is object. See **topics** below
 cgrp | object | | Consumer group metrics. See **cgrp** below
