@@ -220,3 +220,8 @@ The worst case number of connections made by librdkafka is: `cnt(bootstrap.serve
 The best case number of connections is `cnt(brokers in Metadata response)` if all the bootstrap.server hostnames and ports exactly match the brokers in the Metadata response.
 
 librdkafka will attempt to connect to all brokers it knows about (through bootstrap or Metadata) and will reconnect and retry forever.
+
+### Zookeeper
+
+Modern Kafka clients do not connect to Zookeeper.
+Historical versions of Kafka exposed Zookeeper to clients to retrieve the full broker list (Kafka 0.7) and the initial consumer groups were implemented in the clients using Zookeeper (Kafka 0.8). But since Kafka 0.8 (and 0.9 for consumer groups) there is no longer any need for clients to connect to Zookeeper, the metadata and consumer group functionality has moved to the Kafka broker. In fact, it is highly recommended not to make Zookeeper reachable from clients due to security aspects.
