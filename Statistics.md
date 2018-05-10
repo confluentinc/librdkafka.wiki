@@ -3,6 +3,8 @@ The stats are provided as a JSON object string.
 
 **Note**: This page documents the metrics available in librdkafka master, some fields may be missing in older versions of librdkafka. 
 
+**Note**: The metrics returned may not be completely consistent between brokers, toppars and totals, due to the internal asynchronous nature of librdkafka. E.g., the top level `tx` total may be less than the sum of the broker `tx` values.
+
 
 ## General structure
 
@@ -31,6 +33,7 @@ All fields that contain sizes are are in bytes unless otherwise noted.
 Field | Type | Example | Description
 ----- | ---- | ------- | -----------
 name | string | `"rdkafka#producer-1"` | Handle instance name
+client_id | string | "rdkafka" | The configured (or default) `client.id`
 type | string | `"producer"` | Instance type (producer or consumer)
 ts | int | 12345678912345 | librdkafka's internal monotonic clock (micro seconds)
 time | int | | Wall clock time in seconds since the epoch
@@ -39,6 +42,14 @@ msg_cnt | int gauge | | Current number of messages in instance queues
 msg_size | int gauge | | Current total size of messages in instance queues
 msg_max | int | | Threshold: maximum number of messages allowed
 msg_size_max | int | | Threshold: maximum total size of messages allowed
+tx | int | | Total number of requests sent
+txbytes | int | | Total number of bytes sent
+rx | int | | Total number of responses received
+rxbytes | int | | Total number of bytes received
+txmsgs | int | | Total number of messages transmitted (produced)
+txmsg_bytes | int | | Total number of bytes transmitted for txmsgs
+rxmsgs | int | | Total number of messages consumed, not including ignored messages (due to offset, etc).
+rxmsg_bytes | int | | Total number of bytes received for rxmsgs
 simple_cnt | int gauge | | Internal tracking of legacy vs new consumer API state
 metadata_cache_cnt | int gauge | | Number of topics in the metadata cache.
 brokers | object | | Dict of brokers, key is broker name, value is object. See **brokers** below
@@ -130,8 +141,10 @@ lo_offset | int gauge | | Partition's low watermark offset on broker
 hi_offset | int gauge | | Partition's high watermark offset on broker
 consumer_lag | int gauge | | Difference between hi_offset - app_offset
 txmsgs | int | | Total number of messages transmitted (produced)
-txbytes | int | | Total number of bytes transmitted
-msgs | int | | Total number of messages received (consumed)
+txbytes | int | | Total number of bytes transmitted for txmsgs
+rxmsgs | int | | Total number of messages consumed, not including ignored messages (due to offset, etc).
+rxbytes | int | | Total number of bytes received for rxmsgs
+msgs | int | | Total number of messages received (consumer, same as rxmsgs), or total number of messages produced (possibly not yet transmitted) (producer).
 rx_ver_drops | int | | Dropped outdated messages
 
 
