@@ -33,7 +33,7 @@ All fields that contain sizes are are in bytes unless otherwise noted.
 Field | Type | Example | Description
 ----- | ---- | ------- | -----------
 name | string | `"rdkafka#producer-1"` | Handle instance name
-client_id | string | "rdkafka" | The configured (or default) `client.id`
+client_id | string | `"rdkafka"` | The configured (or default) `client.id`
 type | string | `"producer"` | Instance type (producer or consumer)
 ts | int | 12345678912345 | librdkafka's internal monotonic clock (micro seconds)
 time | int | | Wall clock time in seconds since the epoch
