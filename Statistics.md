@@ -89,7 +89,7 @@ toppars | object | | Partitions handled by this broker handle. Key is "topic-par
 
 ## Window stats
 
-Rolling window statistics. The values are in microseconds.
+Rolling window statistics. The values are in microseconds unless otherwise stated.
 
 Field | Type | Example | Description
 ----- | ---- | ------- | -----------
@@ -97,7 +97,16 @@ min | int gauge | | Smallest value
 max | int gauge | | Largest value
 avg | int gauge | | Average value
 sum | int gauge | | Sum of values
-cnt | int gauge | | Number of value samples
+cnt | int gauge | | Number of values sampled
+stddev | int gauge | | Standard deviation (based on histogram)
+mean | int gauge | | Mean value (based on histogram)
+histoor | int gauge | | Values skipped due to out of histogram range
+p50 | int gauge | | 50th percentile
+p75 | int gauge | | 75th percentile
+p90 | int gauge | | 90th percentile
+p95 | int gauge | | 95th percentile
+p99 | int gauge | | 99th percentile
+p99_99 | int gauge | | 99.99th percentile
 
 
 ## brokers.toppars
