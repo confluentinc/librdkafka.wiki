@@ -9,12 +9,20 @@ Offset management is configured through topic configuration properties and enabl
 
 The various rdkafka tools, such as `rdkafka_example` and [kafkacat](https://github.com/edenhill/kafkacat) accepts the `-o stored` command-line argument.
 
+## Terminology
+
+ * Commit - Offset committed to permanent storage (broker, file). When consumer restarts this is where it will start consuming from. The committed offset should be last_message_offset+1.
+ * Store - Offsets *to be* committed are *stored* in memory until the next call to commit() (without offsets specified) or the next auto commit.
+
+However, the different permanent offset storages (broker, file) are referred to as offsets stores, and
+`RD_KAFKA_OFFSET_STORED` actually represents the committed offset, not the stored.
+
+
 ## Configuration properties
 
-* `enable.auto.commit` - If true (default), periodically commit offset of the last message handed to the application. This committed offset will be used when the process restarts to pick up where it left off. If false, the application will manually have to call `rd_kafka_offset_store()` to store an offset (optional).
+* `enable.auto.commit` - If true (default), periodically commit offset of the last message handed to the application. The committed offset will be used when the process restarts to pick up where it left off. 
 * `auto.commit.interval.ms` - The frequency in milliseconds that the consumer offsets are commited (written) to offset storage.
-* `enable.auto.offset.store` -  If true (default) the application will automatically commit the offset of consumed messages to the local offset store (which will automatically be committed to the broker if you have `enable.auto.commit` set to true).
-
+* `enable.auto.offset.store` -  If true (default) the client will automatically store the offset+1 of the message just prior to passing the message to the application. The offset is stored in memory and will be used by the next call to commit() (without explicit offsets specified) or the next auto commit. If false and `enable.auto.commit=true`, the application will manually have to call `rd_kafka_offset_store()` to store the offset to auto commit. (optional).
 
 
 ## Local file based offsets
