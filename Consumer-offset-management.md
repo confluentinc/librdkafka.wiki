@@ -24,8 +24,18 @@ However, the different permanent offset storages (broker, file) are referred to 
 * `auto.commit.interval.ms` - The frequency in milliseconds that the consumer offsets are commited (written) to offset storage.
 * `enable.auto.offset.store` -  If true (default) the client will automatically store the offset+1 of the message just prior to passing the message to the application. The offset is stored in memory and will be used by the next call to commit() (without explicit offsets specified) or the next auto commit. If false and `enable.auto.commit=true`, the application will manually have to call `rd_kafka_offset_store()` to store the offset to auto commit. (optional).
 
+## Broker based offsets (default)
 
-## Local file based offsets
+The OffsetCommit API was added to Apache Kafka 0.8.2 and thus require you to run a broker of that version or later. This is the preferred method.
+
+With this method offsets are written to the Kafka cluster through the Kafka protocol.
+This is not to be confused with Zookeeper based offsets which the official 0.8 Scala Kafka clients use, but the new 0.9 Java client uses broker based offset storage exclusively.
+
+The consumer group id must be configured using the `group.id` configuration property.
+No additional configuration is required for this method.
+
+
+## Local file based offsets (deprecated)
 
 Offsets are written to a local file, defaulting to `{offset.store.path}/topicname-partition*.offset`.
 
@@ -36,12 +46,3 @@ Offsets are written to a local file, defaulting to `{offset.store.path}/topicnam
 * `offset.store.sync.interval.ms` - fsync() interval for the offset file, in milliseconds. Use -1 to disable syncing, and 0 for immediate sync after each write.
 
 
-## Broker based offsets
-
-The OffsetCommit API was added to Apache Kafka 0.8.2 and thus require you to run a broker of that version or later. This is the preferred method.
-
-With this method offsets are written to the Kafka cluster through the Kafka protocol.
-This is not to be confused with Zookeeper based offsets which the official 0.8 Scala Kafka clients use, but the new 0.9 Java client uses broker based offset storage exclusively.
-
-The consumer group id must be configured using the `group.id` configuration property.
-No additional configuration is required for this method.
