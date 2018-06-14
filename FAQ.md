@@ -141,9 +141,9 @@ This is covered in [Proper termination sequence](Proper-termination-sequence)
 
 ### Can librdkafka create, modify or delete topics?
 
-No, there is currently no Kafka protocol support for managing topics, but work is being done in [KIP-4](https://cwiki.apache.org/confluence/display/KAFKA/KIP-4+-+Command+line+and+centralized+administrative+operations).
+Yes, the [Admin API](https://github.com/edenhill/librdkafka/blob/master/src/rdkafka.h#L4473) allows you to create and delete topics, create partitions, get and alter configuration for topics, brokers, and other cluster resources.
 
-librdkafka does support automatic topic creation, which needs to be enabled with `auto.create.topics.enable=true` on the **broker**.
+librdkafka also supports the deprecated automatic topic creation, which needs to be enabled with `auto.create.topics.enable=true` on the **broker**.
 
 ### How are tombstones (deletes) represented in compacted topics
 
