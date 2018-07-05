@@ -7,6 +7,7 @@ An incomplete list of applications using librdkafka to interact with Apache Kafk
  * [syslog-ng](http://syslog-ng.org)
  * [collectd](http://collectd.org)
  * [logkafka](https://github.com/Qihoo360/logkafka) - Collect logs and send to Kafka
+ * [rafka](https://github.com/skroutz/rafka) - Rafka is a gateway service that exposes Kafka using simple Redis semantics.
  * [redBorder](http://www.redborder.net)
  * [Headweb](http://www.headweb.com/)
  * [Produban's log2kafka](https://github.com/Produban/log2kafka) - Web log producer
