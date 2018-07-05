@@ -1,5 +1,6 @@
 # Generic
 * **[FAQ](FAQ)**
+* [Powered by librdkafka](https://github.com/edenhill/librdkafka/wiki/Powered-by-librdkafka)
 * [Broker version compatibility](Broker-version-compatibility)
 * [Proper termination sequence](Proper-termination-sequence)
 * [Statistics](Statistics)
