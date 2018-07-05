@@ -3,7 +3,7 @@ An incomplete list of applications using librdkafka to interact with Apache Kafk
  * [kafkacat](https://github.com/edenhill/kafkacat) - Apache Kafka swiss army knife
  * [Wikimedia's varnishkafka](https://github.com/wikimedia/varnishkafka) - Varnish cache web log producer
  * [Wikimedia's kafkatee](https://github.com/wikimedia/analytics-kafkatee) - Kafka multi consumer with filtering and fanout
- * [rsyslog](http://www.rsyslog.com)
+ * [rsyslog](http://www.rsyslog.com) - [output](https://www.rsyslog.com/doc/v8-stable/configuration/modules/omkafka.html) and [input](https://www.rsyslog.com/doc/v8-stable/configuration/modules/imkafka.html) modules
  * [syslog-ng](http://syslog-ng.org)
  * [collectd](http://collectd.org)
  * [logkafka](https://github.com/Qihoo360/logkafka) - Collect logs and send to Kafka
