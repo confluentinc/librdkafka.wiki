@@ -1,0 +1,25 @@
+An incomplete list of applications using librdkafka to interact with Apache Kafka:
+
+ * [kafkacat](https://github.com/edenhill/kafkacat) - Apache Kafka swiss army knife
+ * [Wikimedia's varnishkafka](https://github.com/wikimedia/varnishkafka) - Varnish cache web log producer
+ * [Wikimedia's kafkatee](https://github.com/wikimedia/analytics-kafkatee) - Kafka multi consumer with filtering and fanout
+ * [rsyslog](http://www.rsyslog.com)
+ * [syslog-ng](http://syslog-ng.org)
+ * [collectd](http://collectd.org)
+ * [logkafka](https://github.com/Qihoo360/logkafka) - Collect logs and send to Kafka
+ * [redBorder](http://www.redborder.net)
+ * [Headweb](http://www.headweb.com/)
+ * [Produban's log2kafka](https://github.com/Produban/log2kafka) - Web log producer
+ * [fuse_kafka](https://github.com/yazgoo/fuse_kafka) - FUSE file system layer
+ * [node-kafkacat](https://github.com/Rafflecopter/node-kafkacat)
+ * [OVH](http://ovh.com) - [AntiDDOS](http://www.slideshare.net/hugfrance/hugfr-6-oct2014ovhantiddos)
+ * [otto.de](http://otto.de)'s [trackdrd](https://github.com/otto-de/trackrdrd) - Varnish log reader
+ * [Microwish](https://github.com/microwish) has a range of Kafka utilites for log aggregation, HDFS integration, etc.
+ * [aidp](https://github.com/weiboad/aidp) - kafka consumer embedded Lua scripting language in data process framework
+ * [Yandex ClickHouse](https://github.com/yandex/ClickHouse)
+ * [NXLog](http://nxlog.co/) - Enterprise logging system, Kafka input/output plugin.
+ * large unnamed financial institutions
+ * and many more..
+
+
+*If you're using librdkafka and want to share your success, feel free to edit this wiki page and add your project.*
