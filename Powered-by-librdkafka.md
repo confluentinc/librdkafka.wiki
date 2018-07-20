@@ -1,4 +1,4 @@
-An incomplete list of applications using librdkafka to interact with Apache Kafka:
+An incomplete list of applications and organizations using librdkafka to interact with Apache Kafka:
 
  * [kafkacat](https://github.com/edenhill/kafkacat) - Apache Kafka swiss army knife
  * [Wikimedia's varnishkafka](https://github.com/wikimedia/varnishkafka) - Varnish cache web log producer
