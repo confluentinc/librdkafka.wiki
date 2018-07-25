@@ -19,6 +19,7 @@ An incomplete list of applications and organizations using librdkafka to interac
  * [aidp](https://github.com/weiboad/aidp) - kafka consumer embedded Lua scripting language in data process framework
  * [Yandex ClickHouse](https://github.com/yandex/ClickHouse)
  * [NXLog](http://nxlog.co/) - Enterprise logging system, Kafka input/output plugin.
+ * [ITRS Geneos](https://www.itrsgroup.com/products/geneos) - Real-time application performance management, publish data to kafka.
  * large unnamed financial institutions
  * and many more..
 
