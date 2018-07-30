@@ -129,7 +129,7 @@ The updated command file should look like this:
 
 Note: the bold entry is optional and only required if you want to see detailed information from the security module.  
 
-If all works immediately then great, otherwise you  to have a look at the console output with the following modifier in the jaas files (both Zookeeper and Kafka): 
+If all works immediately then great, otherwise you need to have a look at the console output with the following modifier in the jaas files (both Zookeeper and Kafka): 
 debug="true"  
 
 4.When you run Kafka process make sure it runs as DOMAIN\Kafka_test.
