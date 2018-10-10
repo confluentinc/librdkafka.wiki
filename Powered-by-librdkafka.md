@@ -6,6 +6,7 @@ An incomplete list of applications and organizations using librdkafka to interac
  * [rsyslog](http://www.rsyslog.com) - [output](https://www.rsyslog.com/doc/v8-stable/configuration/modules/omkafka.html) and [input](https://www.rsyslog.com/doc/v8-stable/configuration/modules/imkafka.html) modules
  * [syslog-ng](http://syslog-ng.org)
  * [collectd](http://collectd.org)
+ * [kafkabridge](https://github.com/Qihoo360/kafkabridge) - The kafka client sdk, includes C/C++, PHP, Python, Golong, etc
  * [logkafka](https://github.com/Qihoo360/logkafka) - Collect logs and send to Kafka
  * [rafka](https://github.com/skroutz/rafka) - Rafka is a gateway service that exposes Kafka using simple Redis semantics.
  * [redBorder](http://www.redborder.net)
