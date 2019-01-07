@@ -235,3 +235,9 @@ librdkafka will attempt to connect to all brokers it knows about (through bootst
 
 Modern Kafka clients do not connect to Zookeeper.
 Historical versions of Kafka exposed Zookeeper to clients to retrieve the full broker list (Kafka 0.7) and the initial consumer groups were implemented in the clients using Zookeeper (Kafka 0.8). But since Kafka 0.8 (and 0.9 for consumer groups) there is no longer any need for clients to connect to Zookeeper, the metadata and consumer group functionality has moved to the Kafka broker. In fact, it is highly recommended not to make Zookeeper reachable from clients due to security aspects.
+
+### What's the meaning of rd in librdkafka?
+
+librdkafka originally stems from [librd](https://github.com/edenhill/librd), which was my contractor toolbox library of convenience functions, the `rd` stands for *rapid development*.
+
+In hindsight librdkafka should have been named simply libkafka.
