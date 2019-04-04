@@ -104,7 +104,7 @@ If you still think you need a sync producer, see [How to implement a sync produc
 
 
 ### How do I get the offset of a produced message?
-Make sure you use a delivery callback and set the `produce.offset.report` topic configuration property to `true`, this comes at a very minimal performance cost.
+Use a delivery callback.
 
 
 
