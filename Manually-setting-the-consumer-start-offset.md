@@ -66,3 +66,21 @@ std::vector<RdKafka::TopicPartition*> partitions;
 partitions.push_back(RdKafka::TopicPartition::create("mytopic", 3, 1234));
 consumer->assign(partitions);
 ```
+
+
+### python example
+
+From https://github.com/confluentinc/confluent-kafka-python/issues/373#issuecomment-389095624:
+
+```python
+def my_on_assign(consumer, partitions):
+    for p in partitions:
+         # some starting offset, or use OFFSET_BEGINNING, et, al.
+         # the default offset is STORED which means use committed offsets, and if
+         # no committed offsets are available use auto.offset.reset config (default latest)
+        p.offset = 1234
+    # call assign() to start fetching the given partitions.
+    consumer.assign(partitions)
+
+consumer.subscribe(mytopics, on_assign=my_on_assign)
+```
