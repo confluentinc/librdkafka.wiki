@@ -9,9 +9,12 @@ Depending on what broker version you are using, please configure your librdkafka
 Broker version >= 0.10.0.0 (or trunk)
 =====================================
 
-(this is the default value)
+For librdkafka >= v1.0.0 there is no need to set any api.version-related configuration parameters.
+
+For librdkafka < v1.0.0, please specify:
 ```
 api.version.request=true
+broker.version.fallback.ms=0
 ```
 
 
