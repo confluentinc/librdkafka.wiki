@@ -1,8 +1,9 @@
 librdkafka supports all released Apache Kafka broker versions since 0.8.0.0.0, but not all features may be available on all broker versions since some features rely on newer broker functionality.
 
 **Current default:**
- * `api.version.request=true`  (**CHANGED to true in librdkafka v0.11.0**)
+ * `api.version.request=true`
  * `broker.version.fallback=0.9.0.0`
+ * `api.version.fallback.ms=0` (never revert to broker.version.fallback)
 
 Depending on what broker version you are using, please configure your librdkafka based client as follows:
 
@@ -14,7 +15,7 @@ For librdkafka >= v1.0.0 there is no need to set any api.version-related configu
 For librdkafka < v1.0.0, please specify:
 ```
 api.version.request=true
-broker.version.fallback.ms=0
+api.version.fallback.ms=0
 ```
 
 
