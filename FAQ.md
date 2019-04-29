@@ -141,7 +141,7 @@ This is covered in [Proper termination sequence](Proper-termination-sequence)
 
 ### Can librdkafka create, modify or delete topics?
 
-Yes, the [Admin API](https://github.com/edenhill/librdkafka/blob/master/src/rdkafka.h#L4473) allows you to create and delete topics, create partitions, get and alter configuration for topics, brokers, and other cluster resources.
+Yes, the [Admin API](https://github.com/edenhill/librdkafka/blob/9b3fce7b882b43302fb983d0e0e555225e672f92/src/rdkafka.h#L4928) allows you to create and delete topics, create partitions, get and alter configuration for topics, brokers, and other cluster resources.
 
 librdkafka also supports the deprecated automatic topic creation, which needs to be enabled with `auto.create.topics.enable=true` on the **broker**.
 
