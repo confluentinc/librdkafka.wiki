@@ -87,6 +87,23 @@ As the client parses the Fetch response the messages are appended to the partiti
 
 The per-partition fetch decision logic can be seen in detail in [rd_kafka_toppar_fetch_decide()](https://github.com/edenhill/librdkafka/blob/master/src/rdkafka_partition.c#L1673).
 
+### What are partition queues? And why are some partitions slower than others?
+
+Each fetched partition has its own queue of fetched messages, when this queue size reaches `queued.min.messages` or `queued.max.messages.kbytes` the fetcher will stop fetching that partition until the queue drops below those thresholds.
+When using the high-level consumer (KafkaConsumer) the partition queues are forwarded to a single queue so that you can read message from all partitions by calling `rd_kafka_consumer_poll()` or `KafkaConsumer::consume()` in a single place.
+With the queues forwarded the queue thresholds are no longer checked per partition, but for the common queue, which means that all partitions stop fetching when the common queue size thresholds are exceeded.
+
+If a set of partitions have the same rate of messages, but some of those partitions are on "faster" brokers (faster/closer/less-loaded broker) this shared queue behaviour may lead to these faster partitions occupying more space than the "slower" partitions.
+
+One way around this partition rate inbalance is to consume messages from each partition separately. 
+You do this by removing the forwarding of the partition queues (to the common queue) so that each partition queue is checked individually against the size thresholds, this will generate a more balanced partition queue load since each partition will be fetched up to the same threshold, instead of a few partitions taking up much of that space.
+
+For each assigned partition, use `get_partition_queue()` to get the partition's queue, then call `forward(NULL)` on that queue to disable forwarding, then poll each queue separately.
+
+Do note that you still need to call `consumer_poll()` (or `KafkaConsuner::consume()`) to serve rebalance events, etc, but it will not return any messages now.
+
+Also make sure to adjust `queued.min.messages` and `queued.max.messages.kbytes` to limit the number of messages and bytes, since these are now applied per partition rather than globally.
+
 
 ## Producer
 
