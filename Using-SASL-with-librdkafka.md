@@ -51,11 +51,11 @@ Securely copy the /etc/security/keytabs/${CLIENT_NAME}.keytab file to the ${CLIE
 
 Debian/Ubuntu:
 
-    sudo apt-get install libsasl2-modules-gssapi-mit
+    sudo apt-get install libsasl2-modules-gssapi-mit libsasl2-dev
 
 CentOS/Redhat:
 
-    sudo yum install cyrus-sasl-gssapi
+    sudo yum install cyrus-sasl-gssapi cyrus-sasl-devel
 
 
 # 5. Configure Kafka client on client host
