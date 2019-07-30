@@ -117,8 +117,6 @@ Since the producer is asynchronous it needs a way to inform the application when
 or permanently fails delivery. It does this through a delivery report callback (DR callback), which is
 triggered from the `rd_kafka_poll()` call.
 
-A message is accounted for in the producer's maximum queue limit (`queue.buffering.max.messages` and `queue.buffering.max.kbytes`) until its delivery report callback has been triggered.
-
 If you know that your producer application will have a steady stream of incoming messages to produce, you can
 call poll() from the produce loop, like so:
 
@@ -150,6 +148,7 @@ void *my_thread_main (..) {
 }
 ```
 
+*Note: a message is accounted for in the producer's maximum queue limit (`queue.buffering.max.messages` and `queue.buffering.max.kbytes`) until its delivery report callback has been triggered. To avoid `ERR__QUEUE_FULL` errors, make sure to call poll regularily.*
 
 
 ### Why is there no sync produce() interface?
