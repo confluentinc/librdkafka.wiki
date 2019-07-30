@@ -111,6 +111,47 @@ Also make sure to adjust `queued.min.messages` and `queued.max.messages.kbytes` 
 
 Because librdkafka has put your message on its outbound queue and will try to recover from the error for `message.timeout.ms` before reporting failure. Delivery failures are reported asynchronously; meanwhile your program can be notified (also asynchronously) about connection issues if it registers an error callback.
 
+### When and how should I call `rd_kafka_poll()`?
+
+Since the producer is asynchronous it needs a way to inform the application when a message has been delivered
+or permanently fails delivery. It does this through a delivery report callback (DR callback), which is
+triggered from the `rd_kafka_poll()` call.
+
+A message is accounted for in the producer's maximum queue limit (`queue.buffering.max.messages` and `queue.buffering.max.kbytes`) until its delivery report callback has been triggered.
+
+If you know that your producer application will have a steady stream of incoming messages to produce, you can
+call poll() from the produce loop, like so:
+
+```c
+   while (new data to produce) {
+         rd_kafka_produce(data); /* Non-blocking: Enqueues message to produce by background thread */
+         rd_kafka_poll(0);       /* Non-blocking: Trigger any delivery report callbacks that are ready. */
+   }
+
+   rd_kafka_flush(-1);  /* Wait for all outstanding messages to deliver, triggers delivery report callbacks too. */
+```
+
+A common misconception is that the poll() call in the above example will trigger the delivery report callback
+for the message just produced, but since the producer is asynchronous the message will most likely not even
+have been sent to the broker yet. But the poll() call may trigger delivery reports from previous produce calls.
+
+
+In the case where the application does not know the incoming data rate to produce, or there are intervals of no messages, it is recommended to run poll() in a separate loop to trigger delivery reports (and other callbacks)
+in a timely manner.
+If the application has a main loop that is not driven by input data that is a good place to call poll.
+
+Else spawn a new thread that simply calls poll, like so:
+
+```c
+void *my_thread_main (..) {
+
+   while (!app_terminate)
+      rd_kafka_poll(1000);  /* Use a timeout of 1s to avoid busy looping */
+}
+```
+
+
+
 ### Why is there no sync produce() interface?
 Because synchronous producing is a performance killer and scales very poorly, it is effectively bound by network and broker latency. If the round-trip to produce a message is 2ms the maximum achievable rate is 500 messages per second.
 In scenarios where the broker or network is getting slower for whatever reason this rate decreases even more, possibly causing backpressure in the application affecting the upstream data source.
