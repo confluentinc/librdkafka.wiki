@@ -1,7 +1,8 @@
-Due to librdkafka's async nature it is not trivial to implement a synchronic produce interface in the library that can be used in parallel to the standard async interface.
+Due to librdkafka's async nature, it is not trivial to implement a synchronic produce interface in the library that can be used in parallel to the standard async interface.
 
 The best solution at this time is to provide a sync interface in your application, which fortunately is a trivial thing to do.
 
+Note: The code has data race, this is just a sample.
 
 ### Sync produce wrapper
 This function produces a message, provides a local stack variable as the message opaque, and waits for the stack variable to change value by calling `rd_kafka_poll()` that in turn will call the delivery report callback `sync_produce_dr_cb()`.
@@ -25,14 +26,11 @@ rd_kafka_resp_err_t sync_produce (rd_kafka_topic_t *rkt, int32_t partition,
 
 
 ### Delivery report callback
-Simply stores the result of the produce request in the provided `errp` pointer, this `errp` pointer is pointing to the `err` variable in `sync_produce()`.
+Simply stores the result of the produce request in the provided `errp` pointer, this `errp` pointer is pointing to the `err` variable in `msg_delivered()`.
 
 ````
-static void sync_produce_dr_cb (rd_kafka_t *rk,
-                                void *payload, size_t len,
-                                rd_kafka_resp_err_t err,
-                                void *opaque, void *msg_opaque) {
-        rd_kafka_resp_err_t *errp = (rd_kafka_resp_err_t *)msg_opaque;
+static void msg_delivered (rd_kafka_t *rk, const rd_kafka_message_t *rkmessage, void *opaque) {
+        rd_kafka_resp_err_t *errp = (rd_kafka_resp_err_t *)rkmessage->_private;
         *errp = err;
 }
 ````
@@ -47,7 +45,7 @@ void my_init_code (void) {
         rd_kafka_conf_t *rk_conf = rd_kafka_conf_new();
 
         /* Set delivery report callback */
-        rd_kafka_conf_set_dr_cb(rk_conf, sync_produce_dr_cb);
+        rd_kafka_conf_set_dr_msg_cb(rk_conf, msg_delivered);
         /* Minimize wait-for-larger-batch delay (since there will be no batching) */
         rd_kafka_conf_set(rk_conf, "queue.buffering.max.ms", "1", errstr, sizeof(errstr));
         /* Minimize wait-for-socket delay (otherwise you will lose 100ms per message instead just the RTT) */
