@@ -30,8 +30,10 @@ Simply stores the result of the produce request in the provided `errp` pointer, 
 
 ````
 static void msg_delivered (rd_kafka_t *rk, const rd_kafka_message_t *rkmessage, void *opaque) {
-        rd_kafka_resp_err_t *errp = (rd_kafka_resp_err_t *)rkmessage->_private;
-        *errp = err;
+	if (rkmessage->_private) {
+		rd_kafka_resp_err_t *errp = (rd_kafka_resp_err_t *)rkmessage->_private;
+		*errp = rkmessage->err;
+	}
 }
 ````
 
