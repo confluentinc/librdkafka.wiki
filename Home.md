@@ -2,7 +2,7 @@
 * **[FAQ](FAQ)**
 * [Powered by librdkafka](https://github.com/edenhill/librdkafka/wiki/Powered-by-librdkafka)
 * [Broker version compatibility](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#broker-version-compatibility)
-* [Proper termination sequence](Proper-termination-sequence)
+* [Proper termination sequence](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#termination)
 * [Statistics](Statistics)
 * [How to decrease message latency](How-to-decrease-message-latency)
 * [Using SSL with librdkafka](https://github.com/edenhill/librdkafka/wiki/Using-SSL-with-librdkafka)
