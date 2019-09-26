@@ -169,7 +169,7 @@ Use a delivery callback.
 
 ### Is librdkafka compatible with my broker version?
 
-Yes, it is. But you need to read this: [Broker version compatibility](Broker-version-compatibility)
+Yes, it is. But you need to read this: [Broker version compatibility](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#broker-version-compatibility)
 
 
 ### Is the library thread-safe?
@@ -193,7 +193,7 @@ For testing and development use: use latest master branch
 
 ### How do I properly terminate my Producer or Consumer without loosing messages?
 
-This is covered in [Proper termination sequence](Proper-termination-sequence)
+This is covered in [Proper termination sequence](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#termination)
 
 
 ### Can librdkafka create, modify or delete topics?
@@ -229,7 +229,7 @@ If the remote peer, typically the broker (but could also be an active TCP gatewa
 
 There are a number of possible reasons, in order of how common they are:
  * Broker's idle connection reaper closes the connection due to inactivity. This is controlled by the **broker** configuration property `connections.max.idle.ms` and defaults to 10 minutes. This is by far the most common reason for spontaneous disconnects.
- * The client sent an unsupported protocol request; see [Broker version compatibility](https://github.com/edenhill/librdkafka/wiki/Broker-version-compatibility). This is considered a configuration error on the client. The broker should log an exception explaining why the connection was closed, see the broker logs.
+ * The client sent an unsupported protocol request; see [Broker version compatibility](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#broker-version-compatibility). This is considered a configuration error on the client. The broker should log an exception explaining why the connection was closed, see the broker logs.
  * The client sent a malformed protocol request; this is an indication of a bug in the client. The broker should log an exception explaining why the connection was closed, see the broker logs.
  * The broker is in an invalid state. The broker should log an exception explaining why the connection was closed, see the broker logs.
  * TCP gateway/load-balancer/firewall session timeout. Try enabling TCP keep-alives on the client by setting `socket.keepalive.enable=true`.
