@@ -1,7 +1,7 @@
 # Generic
 * **[FAQ](FAQ)**
 * [Powered by librdkafka](https://github.com/edenhill/librdkafka/wiki/Powered-by-librdkafka)
-* [Broker version compatibility](Broker-version-compatibility)
+* [Broker version compatibility](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#broker-version-compatibility)
 * [Proper termination sequence](Proper-termination-sequence)
 * [Statistics](Statistics)
 * [How to decrease message latency](How-to-decrease-message-latency)
