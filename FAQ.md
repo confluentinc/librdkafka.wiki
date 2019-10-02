@@ -191,7 +191,7 @@ For production use: use latest official [release](https://github.com/edenhill/li
 For testing and development use: use latest master branch
 
 
-### How do I properly terminate my Producer or Consumer without loosing messages?
+### How do I properly terminate my Producer or Consumer without losing messages?
 
 This is covered in [Proper termination sequence](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#termination)
 
