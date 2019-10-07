@@ -78,7 +78,7 @@ Each broker connection is handled by its own thread, and each such thread has a 
 An assigned partition is included in the Fetch request if:
  * it has a valid fetch offset (i.e., not currently acquiring a committed offset or a logical offset lookup (e.g., `earliest`)), and
  * the partition's fetch queue, or the queue it has been forwarded to (a single global fetchq when using the high-level KafkaConsumer or having called `rd_kafka_poll_set_consumer()`), has less than `queued.min.messages` enqueued, and
- * the same queue has less than `queued.max.message.kbytes` enqueued, and
+ * the same queue has less than `queued.max.messages.kbytes` enqueued, and
  * the partition is not backed off (`fetch.error.backoff.ms` after reaching end of partition or an error).
 
 The broker will add messages to the Fetch response in the order the partitions were requested until there are no more messages for the requested partitions, or the maximum requested size (`fetch.message.max.bytes`) or  maximum response size is exceeded.
