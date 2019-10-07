@@ -18,6 +18,7 @@ An incomplete list of applications and organizations using librdkafka to interac
  * [OVH](http://ovh.com) - [AntiDDOS](http://www.slideshare.net/hugfrance/hugfr-6-oct2014ovhantiddos)
  * [otto.de](http://otto.de)'s [trackdrd](https://github.com/otto-de/trackrdrd) - Varnish log reader
  * [Microwish](https://github.com/microwish) has a range of Kafka utilites for log aggregation, HDFS integration, etc.
+ * [LATOKEN](https://www.linkedin.com/pulse/crypto-currency-exchange-kafka-george-shagov/) - crypto currency exchange on Kafka
  * [aidp](https://github.com/weiboad/aidp) - kafka consumer embedded Lua scripting language in data process framework
  * [Yandex ClickHouse](https://github.com/yandex/ClickHouse)
  * [NXLog](http://nxlog.co/) - Enterprise logging system, Kafka input/output plugin.
