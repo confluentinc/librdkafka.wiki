@@ -3,6 +3,7 @@ An incomplete list of applications and organizations using librdkafka to interac
  * [kafkacat](https://github.com/edenhill/kafkacat) - Apache Kafka swiss army knife
  * [Wikimedia's varnishkafka](https://github.com/wikimedia/varnishkafka) - Varnish cache web log producer
  * [Wikimedia's kafkatee](https://github.com/wikimedia/analytics-kafkatee) - Kafka multi consumer with filtering and fanout
+ * [NVIDIA DeepStream](https://docs.nvidia.com/metropolis/deepstream/4.0/dev-guide/index.html#page/DeepStream_Development_Guide/deepstream_quick_start.html)
  * [rsyslog](http://www.rsyslog.com) - [output](https://www.rsyslog.com/doc/v8-stable/configuration/modules/omkafka.html) and [input](https://www.rsyslog.com/doc/v8-stable/configuration/modules/imkafka.html) modules
  * [syslog-ng](http://syslog-ng.org)
  * [collectd](http://collectd.org)
