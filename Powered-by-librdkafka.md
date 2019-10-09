@@ -24,6 +24,7 @@ An incomplete list of applications and organizations using librdkafka to interac
  * [NXLog](http://nxlog.co/) - Enterprise logging system, Kafka input/output plugin.
  * [ITRS Geneos](https://www.itrsgroup.com/products/geneos) - Real-time application performance management, publish data to kafka.
  * [MagicLab](https://magiclab.co/) is using librdkafka in the biggest dating projects over the world such as Badoo, Bumble, Lumen and Chappy.
+ * [OmniSciDB](https://github.com/omnisci/omniscidb) - Open-source, GPU-accelerated Relational Database
  * large unnamed financial institutions
  * and many more..
 
