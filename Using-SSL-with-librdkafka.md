@@ -84,7 +84,7 @@ Restart the brokers and monitor the log output to see that the configuration was
 ## Configure librdkafka client
 
 For each client copy its key files (`client_${CLIENT}_*`) and the public CA-cert to the client node and configure your librdkafka application with the following properties:
-`````
+```
 metadata.broker.list=at_least_one_of_the_brokers
 security.protocol=ssl
 
@@ -99,6 +99,4 @@ ssl.key.location=client_?????_client.key
 
 # Key password, if any.
 ssl.key.password=abcdefgh
-````
-
-
+```
