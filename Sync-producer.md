@@ -7,7 +7,7 @@ Note: The code has data race, this is just a sample.
 ### Sync produce wrapper
 This function produces a message, provides a local stack variable as the message opaque, and waits for the stack variable to change value by calling `rd_kafka_poll()` that in turn will call the delivery report callback `sync_produce_dr_cb()`.
 
-````
+```c
 rd_kafka_resp_err_t sync_produce (rd_kafka_topic_t *rkt, int32_t partition,
                                   void *payload, size_t len,
                                   const void *key, size_t keylen) {
@@ -22,26 +22,26 @@ rd_kafka_resp_err_t sync_produce (rd_kafka_topic_t *rkt, int32_t partition,
 
         return err;
 }
-````
+```
 
 
 ### Delivery report callback
 Simply stores the result of the produce request in the provided `errp` pointer, this `errp` pointer is pointing to the `err` variable in `msg_delivered()`.
 
-````
+```c
 static void msg_delivered (rd_kafka_t *rk, const rd_kafka_message_t *rkmessage, void *opaque) {
 	if (rkmessage->_private) {
 		rd_kafka_resp_err_t *errp = (rd_kafka_resp_err_t *)rkmessage->_private;
 		*errp = rkmessage->err;
 	}
 }
-````
+```
 
 
 ### Initialization code
 Application's initialization code for librdkafka must set up the delivery report callback.
 
-````
+```c
 void my_init_code (void) {
         char errstr[512];
         rd_kafka_conf_t *rk_conf = rd_kafka_conf_new();
@@ -59,4 +59,4 @@ void my_init_code (void) {
 
         /* create topics, etc.. */
 }
-````
+```
