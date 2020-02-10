@@ -13,6 +13,17 @@ If your language binding/applications allows configuration properties to be set 
 The error constants, both the official (value >= 0) errors as well as the internal (value < 0) evolve constantly.
 To avoid hard-coding them to expose to your users, librdkafka now provides an API to extract the full list programmatically during runtime, see `rd_kafka_get_err_descs()`.
 
+## Reporting client software name and version to broker
+
+[KIP-511](https://cwiki.apache.org/confluence/display/KAFKA/KIP-511%3A+Collect+and+Expose+Client%27s+Name+and+Version+in+the+Brokers) introduces a means for a Kafka client
+to report its implementation name and version to the broker, the broker then exposes this as metrics (e.g., through JMX) to help Kafka operators troubleshoot problematic clients, understand the impact of broker and client upgrades, etc.
+This requires broker version 2.4.0 or later (metrics added in 2.5.0).
+
+librdkafka will send its name (`librdkafka`) and version (e.g., `v1.3.0`) upon connect to a supporting broker.
+To help distinguish high-level client bindings on top of librdkafka, a client binding should configure the following two properties:
+ * `client.software.name` - set to the binding name, e.g, `confluent-kafka-go` or `node-rdkafka`.
+ * `client.software.version` - the version of the binding and the version of librdkafka, e.g., `v1.3.0-librdkafka-v1.3.0` or `1.2.0-librdkafka-v1.3.0`. It is **highly recommended** to include the librdkafka version in this version string.
+
 
 ## Documentation reuse
 
