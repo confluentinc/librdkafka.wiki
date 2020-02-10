@@ -24,6 +24,7 @@ To help distinguish high-level client bindings on top of librdkafka, a client bi
  * `client.software.name` - set to the binding name, e.g, `confluent-kafka-go` or `node-rdkafka`.
  * `client.software.version` - the version of the binding and the version of librdkafka, e.g., `v1.3.0-librdkafka-v1.3.0` or `1.2.0-librdkafka-v1.3.0`. It is **highly recommended** to include the librdkafka version in this version string.
 
+These configuration properties are hidden (from CONFIGURATION.md et.al.) as they should typically not be modified by the user.
 
 ## Documentation reuse
 
