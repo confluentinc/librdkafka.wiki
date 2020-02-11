@@ -298,3 +298,12 @@ Historical versions of Kafka exposed Zookeeper to clients to retrieve the full b
 librdkafka originally stems from [librd](https://github.com/edenhill/librd), which was my contractor toolbox library of convenience functions, the `rd` stands for *rapid development*.
 
 In hindsight librdkafka should have been named simply libkafka.
+
+## Security
+
+### SASL GSSAPI/Kerberos auth failure on Windows: `Failed to initialize SASL authentication: InitializeSecurityContext failed: Target unknown (0x80090303)`
+
+This implies that you are requesting a service ticket for a principal which does not exist in the KDC.
+The initial suspicion would be that there is not an SPN matching the broker's advertised hostname. The client will attempt to obtain a service ticket for `<sasl.kerberos.service.name>/<advertised.listener>@REALM.COM`. There must be an SPN (or principal if this is a stand alone KDC on a linux server) otherwise an error like the one you see now will be returned.
+
+You should also verify that all users in the exchange have strong encryption(AES) enabled for their accounts. This is a manual step and it is not enabled by default. The problem arises when the session key is negotiated and one of the peers does not support the default RC4 enc type.
