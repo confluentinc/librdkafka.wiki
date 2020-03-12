@@ -246,6 +246,33 @@ If the broker is only listening to the IPv4 address then the clients connection 
 To limit the address families the clients connects to, set the `broker.address.family` configuration property to `v4` or `v6`.
 
 
+### I want to get an event when brokers come up and down
+
+This is a somewhat common ask (see #137).
+
+The problem is that it might actually be a disservice to the user:
+librdkafka aims to abstract all the state details of interacting with Kafka, providing
+an interface that the user controls through constraints rather than state knowledge.
+For example, `message.timeout.ms` is used to tell the Producer for how
+long it may attempt to produce a message, handling all temporary errors without any need
+of user interaction.
+
+As soon as the application gets involved in this decision making things get complex quickly:
+E.g., is a lost broker connection really a problem? Only if it is the leader for a partition we're using,
+but the client will try to acquire the leader automatically, and there isn't much the application can do anyway.
+
+With new features and functionality being constantly added to Kafka it means that an application would need to keep up to date to know if an "event" is of severe nature or not, but the client already does this.
+
+As for message spooling; the suggested approach is to spool every message prior to producing and remove it from the spool when a successful delivery callback is triggered.
+
+As for alarms, I believe it is more useful to look at the data than the protocol:
+Set up a statistics callback and raise an alarm if partition message queues or round-trips are building up;
+this covers far more problems than monitoring for single broker disconnects:
+network congestion, broker overload, client overload, etc.
+
+Having said that I'm not saying there will never be an event API, but we're yet to see a proper use-case for it.
+
+
 ### Topic configuration
 
  * If `rd_kafka_topic_new()` is called with a NULL `rd_kafka_topic_conf_t *` it will use the default topic configuration.
