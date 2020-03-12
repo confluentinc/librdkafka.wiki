@@ -248,7 +248,7 @@ To limit the address families the clients connects to, set the `broker.address.f
 
 ### I want to get an event when brokers come up and down
 
-This is a somewhat common ask (see #137).
+This is a somewhat common ask (see https://github.com/edenhill/librdkafka/issues/137).
 
 The problem is that it might actually be a disservice to the user:
 librdkafka aims to abstract all the state details of interacting with Kafka, providing
