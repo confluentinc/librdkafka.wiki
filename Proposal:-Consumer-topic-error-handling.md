@@ -3,7 +3,7 @@ this proposal aims to fix that.
 
 Currently there is no error propagation at all if an application subscribes to non-existent/unknown/unauthorized topics, the consumer will simply not include the non-existent topics in its JoinGroup request.
 
-For each item in the subscription set, be it an exact topic name or a wildcard, if no available topic(s) were matched trigger a per-topic consumer error with the error code set to `ERR__UNKNOWN_TOPIC` (rather than the Kafka protocol `ERR_UNKNOWN_TOPIC_OR_PARTITION` error code) for unknown topics, or `ERR_TOPIC_AUTHORIZATION_FAILED` for unauthorized topics.
+For each item in the subscription set, be it an exact topic name or a wildcard, if no available topic(s) were matched trigger a per-topic consumer error with the error code set `ERR_UNKNOWN_TOPIC_OR_PART` for unknown topics, or `ERR_TOPIC_AUTHORIZATION_FAILED` for unauthorized topics.
 
 These errors will be standard consumer errors (`RD_KAFKA_OP_CONSUMER_ERR`) which are exposed as message
 objects returned from `consumer_poll()` (et.al) with the `err` field set.
@@ -22,7 +22,7 @@ Sample application code:
 
         if (!rkm->err)
            handle_msg(rkm);
-        else if (rkm->err == RD_KAFKA_RESP_ERR__UNKNOWN_TOPIC)
+        else if (rkm->err == RD_KAFKA_RESP_ERR_UNKNOWN_TOPIC_OR_PART)
            handle_unknown_topic(rd_kafka_topic_name(rkm->rkt));
         else if (rkm->err == RD_KAFKA_RESP_ERR_TOPIC_AUTHORIZATION_FAILED))
            handle_unauth_topic(rd_kafka_topic_name(rkm->rkt));
