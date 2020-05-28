@@ -161,7 +161,15 @@ If you still think you need a sync producer, see [How to implement a sync produc
 
 
 ### How do I get the offset of a produced message?
-Use a delivery callback.
+Use a delivery callback (`dr_msg_cb`) and inspect the `rd_kafka_message_t.offset` field.
+There are circumstances when using the idempotent or transactional producer where the offset field may be set to `RD_KAFKA_OFFSET_INVALID` for successfully delivered messages.
+
+
+### Can I use transactions across clusters?
+
+No.
+
+If consuming from cluster A and producing to cluster B it is not possible to use transactions since the input offsets that are given to `send_offsets_to_transaction()` will be committed to cluster B, while the consumer would read the committed offsets from cluster A.
 
 
 
