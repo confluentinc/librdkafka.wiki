@@ -79,11 +79,11 @@ sasl.kerberos.principal=${CLIENT_NAME}/${CLIENT_HOST}
 
 # 6. Try it
 
-**NOTE**: The `${BROKER_HOST}` must exactly match the hostname part of the broker's principal. E.g., make sure to connect to broker `abc123` if the Kerberos principal is `kafka/abc123@YOURDOMAMIN.COM`.
-
-````
-# kafkacat -b ${BROKER_HOST} -L -X security.protocol=SASL_PLAINTEXT -X sasl.kerberos.keytab=/etc/security/keytabs/${CLIENT_NAME}.keytab -X sasl.kerberos.principal=${CLIENT_NAME}/${CLIENT_HOST}
-````
+```bash
+# kafkacat -b ${BROKER_HOST} -L -X security.protocol=SASL_PLAINTEXT \
+    -X sasl.kerberos.keytab=/etc/security/keytabs/${CLIENT_NAME}.keytab \
+    -X sasl.kerberos.principal=${CLIENT_NAME}/${CLIENT_HOST}
+```
 
 ## Hint
 
