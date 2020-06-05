@@ -80,7 +80,7 @@ sasl.kerberos.principal=${CLIENT_NAME}/${CLIENT_HOST}
 # 6. Try it
 
 ```bash
-# kafkacat -b ${BROKER_HOST} -L -X security.protocol=SASL_PLAINTEXT \
+$ kafkacat -b ${BROKER_HOST} -L -X security.protocol=SASL_PLAINTEXT \
     -X sasl.kerberos.keytab=/etc/security/keytabs/${CLIENT_NAME}.keytab \
     -X sasl.kerberos.principal=${CLIENT_NAME}/${CLIENT_HOST}
 ```
