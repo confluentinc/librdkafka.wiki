@@ -62,7 +62,7 @@ librdkafka pre-fetches messages to an internal queue (so that `consume()` or `co
 
 ### Explain the consumer's memory usage to me
 
-Messages are fetched in batches from the broker (the batch size is determined by the producer) and since librdkafka strives for performance it will avoid copying the message payload unless necessary. To that end a message_t object is allocated for each message, holding its metadata, but the message's payload/value is referenced from a single zero-copy receive buffer, and that buffer is only freed when all message objects pointing to it are destroyed.
+Messages are fetched in batches from the broker (the batch size is determined by the consumer) and since librdkafka strives for performance it will avoid copying the message payload unless necessary. To that end a message_t object is allocated for each message, holding its metadata, but the message's payload/value is referenced from a single zero-copy receive buffer, and that buffer is only freed when all message objects pointing to it are destroyed.
 However, the `queued.max.messages.kbytes` accounts for the size of the message objects (with referenced memory), when a message is destroyed (but the underlying buffer isn't) that space is decremented from the queued.max.messages.kbytes meter, allowing new messages to be fetched.
 That is probably the reason why you are seeing an **increase** in memory usage when you **destroy** messages, which is of course counter-intuitive.
 
