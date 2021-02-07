@@ -11,7 +11,7 @@ Libraries are listed in recommended load order (for confluent-kafka-dotnet).
 | `runtimes/linux-x64/native/debian9-librdkafka.so` | Builtin | No | Debian 9 | >= 2.17 |
 | `runtimes/linux-x64/native/alpine-librdkafka.so` | Builtin | No | Alpine | n/a |
 
-### 1.6.0 (preliminary)
+### 1.6.0
 
 | File | SSL | GSSAPI/Kerberos | Distro | Min glibc version |
 | ---- | --- | --------------- | ------ | ----------------- |
