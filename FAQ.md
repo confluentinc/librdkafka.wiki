@@ -85,7 +85,7 @@ The broker will add messages to the Fetch response in the order the partitions w
 To provide fairness the order in which the partitions are added to the Fetch request is round-robin.
 As the client parses the Fetch response the messages are appended to the partition queues (or forwarded-to global queue, see above) in the order they were returned from the broker, this means that all messages for partition A are appended, then partition B, then partition C, and so on.
 
-The per-partition fetch decision logic can be seen in detail in [rd_kafka_toppar_fetch_decide()](https://github.com/edenhill/librdkafka/blob/master/src/rdkafka_partition.c#L1673).
+The per-partition fetch decision logic can be seen in detail in [rd_kafka_toppar_fetch_decide()](https://github.com/edenhill/librdkafka/blob/master/src/rdkafka_partition.c#L1952).
 
 ### What are partition queues? And why are some partitions slower than others?
 
