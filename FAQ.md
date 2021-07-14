@@ -58,7 +58,7 @@ The underlying problem is that the consumption and processing rate is higher tha
 
 ### My otherwise idle consumer is taking 1-2% CPU
 
-librdkafka pre-fetches messages to an internal queue (so that `consume()` or `consumer_poll()` is instantaneous) and when there are no new messages available to fetch for the given topics+partitions the Fetch request will block on the broker for `fetch.wait.max.ms`. This property defaults to 500ms which will thus cause 10 wake-ups per second in the case where there are no new messages - which will increase the CPU usage somewhat. This increased processing typically does not matter (since the consumer will be idle anyway) but it can be mitigated by increasing `fetch.wait.max.ms`. Do note though that this will block that entire broker connection for that long, preventing metadata requests, commits, etc, from being sent until the Fetch request returns empty-handed after that long.
+librdkafka pre-fetches messages to an internal queue (so that `consume()` or `consumer_poll()` is instantaneous) and when there are no new messages available to fetch for the given topics+partitions the Fetch request will block on the broker for `fetch.wait.max.ms`. This property defaults to 500ms which will thus cause 2 wake-ups per second in the case where there are no new messages - which will increase the CPU usage somewhat. This increased processing typically does not matter (since the consumer will be idle anyway) but it can be mitigated by increasing `fetch.wait.max.ms`. Do note though that this will block that entire broker connection for that long, preventing metadata requests, commits, etc, from being sent until the Fetch request returns empty-handed after that long.
 
 ### Explain the consumer's memory usage to me
 
