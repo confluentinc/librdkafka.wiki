@@ -26,6 +26,7 @@ An incomplete list of applications and organizations using librdkafka to interac
  * [MagicLab](https://magiclab.co/) is using librdkafka in the biggest dating projects over the world such as Badoo, Bumble, Lumen and Chappy.
  * [OmniSciDB](https://github.com/omnisci/omniscidb) - Open-source, GPU-accelerated Relational Database
  * [Tarantool Kafka](https://github.com/tarantool/kafka) - Connector library for [Tarantool In-Memory Database](https://www.tarantool.io/en/)
+ * [Ceph](https://ceph.io/) - Distributed storage system using librdkafka to publish [bucket notifications](https://docs.ceph.com/en/latest/radosgw/notifications/) to Kafka, from its [Object Storage Gateway](https://docs.ceph.com/en/latest/radosgw/)
  * large unnamed financial institutions
  * and many more..
 
