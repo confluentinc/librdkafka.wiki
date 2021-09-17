@@ -1,6 +1,6 @@
 ## Stable Version (v1.7.0)
 
-<a href="https://linkify.me/PXMIW8c"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/PXMIW8c">librdkafka for Windows</a>
+<a href="https://linkify.me/kniKUMQ"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/winlogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/kniKUMQ">librdkafka for Windows</a>
 
 
 <a href="https://linkify.me/PXMIW8c"><img src="https://github.com/aidenlab/JuiceboxLegacy/wiki/images/maclogo.png" width=100 align="middle"/></a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://linkify.me/PXMIW8c">librdkafka for Mac</a>
