@@ -271,8 +271,6 @@ but the client will try to acquire the leader automatically, and there isn't muc
 
 With new features and functionality being constantly added to Kafka it means that an application would need to keep up to date to know if an "event" is of severe nature or not, but the client already does this.
 
-As for message spooling; the suggested approach is to spool every message prior to producing and remove it from the spool when a successful delivery callback is triggered.
-
 As for alarms, I believe it is more useful to look at the data than the protocol:
 Set up a statistics callback and raise an alarm if partition message queues or round-trips are building up;
 this covers far more problems than monitoring for single broker disconnects:
@@ -282,26 +280,30 @@ Having said that I'm not saying there will never be an event API, but we're yet 
 
 More on the subject of tracking broker state:
 
-Problem is there is no such thing as a single "broker status" in a Kafka cluster.
+### Is Kafka Up?
+
+Problem is there is no such thing as a single Kafka cluster state.
+
 A consumer will need to speak to a group coordinator, and the leaders for the partitions it wants to consume.
+
 A producer will need to speak to the leaders for the partitions it wants to produce to, as well as the transaction coordinator in case transactions are used.
-These leaders and coordinators may change at any time.
 
-Will the consumer be operational if it can read 2/3 partitions?
-Will the producer be operational if it can write to 2/3 partitions?
+These leaders and coordinators may change at any time, and may be temporarily or permanently unavailable.
 
-Is slowness to connect a fatal error? What's the definition of slow?
-How much time should be allowed to try a connection before moving on?
-The delay of `ALL_BROKERS_DOWN` is the connection failure/timeout time (which will vary depending on reason) * the number of brokers. More aggressive timeouts might mean we fail a connection attempt that would have been successful if we would have just waited a bit longer.
-
-What if there is a temporary outage, should all clients connecting to the cluster fail?
+ * Will the consumer be operational if it can read 2/3 partitions?
+ * Will the producer be operational if it can write to 1/3 partitions?
+ * Is slowness to connect a fatal error? What's the definition of slow?
+ * How much time should be allowed to try a connection before moving on?
+   The delay of `ALL_BROKERS_DOWN` is the connection failure/timeout time (which will vary depending on reason) * the number of brokers. More aggressive timeouts might mean we fail a connection attempt that would have been successful if we would have just waited a bit longer.
+ * What if there is a temporary outage, should all clients connecting to the cluster fail?
 
 The answers to all these questions are: it depends - on your infrastructure, data contracts, etc.
 
-Our recommendation is not to think of this problem as a connectivity, state or broker problem, but rather a data problem:
 
-Consumer: if less than P% of the expected data rate has been received in the last X minutes, something is wrong.
-Producer: if more than P% of messages failed producing during the last X minutes, something is wrong.
+**Our recommendation is not to think of this problem as a connectivity, state or broker problem, but rather a data problem:**
+
+ * **Consumer**: if less than P% of the expected data rate has been received in the last X minutes, something is wrong.
+ * **Producer**: if more than P% of messages failed producing during the last X minutes, something is wrong.
 
 This is easily measured in the application logic.
 
