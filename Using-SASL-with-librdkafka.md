@@ -1,5 +1,5 @@
 *Note: This guide assumes you have a Debian/Ubuntu system. Other OS and distributions will have the same packages but names and paths may be different.  
-For Windows please follow the guide [SASL via SSPI (Windows)](https://github.com/edenhill/librdkafka/wiki/Using-SASL-with-librdkafka-on-Windows).*
+For Windows please follow the guide [SASL via SSPI (Windows)](https://github.com/confluentinc/librdkafka/wiki/Using-SASL-with-librdkafka-on-Windows).*
 
 *Note: librdkafka must be built with SASL support (which is enabled by default if libsasl2-dev is installed at buildtime). You can query librdkafka for enabled features by getting the `builtin.features` configuration property.*
 
