@@ -2,7 +2,7 @@
 
 For a trivial zookeeper/kafka ensemble/cluster all running on machine: **_HOST_**, perform the following steps to enable SASL via SSPI.
 
-_For a Unix-based system (Debian/Ubuntu, RedHat, MacOS/OSX) please follow guide_ [Using SASL with librdkafka](https://github.com/edenhill/librdkafka/wiki/Using-SASL-with-librdkafka/).
+_For a Unix-based system (Debian/Ubuntu, RedHat, MacOS/OSX) please follow guide_ [Using SASL with librdkafka](https://github.com/confluentinc/librdkafka/wiki/Using-SASL-with-librdkafka/).
 
 ## Overview
 Kerberos keytabs (file-based pre-authenticated keys) are created for each broker in the cluster. The client will use SSPI and does not need keytab files. They keytabs are distributed to the broker nodes.
