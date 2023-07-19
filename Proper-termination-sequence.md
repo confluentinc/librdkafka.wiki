@@ -1,1 +1,1 @@
-**This page has moved to the [manual](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#termination)**
+**This page has moved to the [manual](https://github.com/confluentinc/librdkafka/blob/master/INTRODUCTION.md#termination)**
