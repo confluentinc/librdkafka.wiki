@@ -2,7 +2,7 @@
 
 ## Incident: Unauthorized modification of librdkafka wiki page [July 2021]
 
-**Summary:** On July 13, 2021, due to misconfigured project settings, an unauthorized editor added malicious links to the Github-hosted [librdkafka wiki page](https://github.com/edenhill/librdkafka/wiki). These links to malicious binaries masqueraded as librdkafka download links for different platforms, even though we have never distributed librdkafka in this manner.  The librdkafka underlying source code, artifacts, binaries, releases, and packages were not impacted by this incident. The issue was detected and resolved on September 28, 2021. 
+**Summary:** On July 13, 2021, due to misconfigured project settings, an unauthorized editor added malicious links to the Github-hosted [librdkafka wiki page](https://github.com/confluentinc/librdkafka/wiki). These links to malicious binaries masqueraded as librdkafka download links for different platforms, even though we have never distributed librdkafka in this manner.  The librdkafka underlying source code, artifacts, binaries, releases, and packages were not impacted by this incident. The issue was detected and resolved on September 28, 2021. 
 
 **What remedial actions have we taken to mitigate this?:** The unauthorized edit was reverted and editing permissions were restricted. The other wiki pages have been inspected and checked for unauthorized edits. No other edits have been found.
 
