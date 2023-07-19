@@ -1,4 +1,4 @@
-Also read the manual's chapter on [low latency](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#low-latency).
+Also read the manual's chapter on [low latency](https://github.com/confluentinc/librdkafka/blob/master/INTRODUCTION.md#low-latency).
 
 There are two builtin end-to-end latencies in librdkafka:
  * Producer batch latency - `queue.buffering.max.ms` (alias `linger.ms`) - how long the producer waits for more messages to be `.._produce()`d by the app before sending them off to the broker in one batch of messages.
