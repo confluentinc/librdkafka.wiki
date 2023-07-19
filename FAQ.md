@@ -6,7 +6,7 @@
 
 ### Is librdkafka compatible with my broker version?
 
-Yes, it is. But you need to read this: [Broker version compatibility](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#broker-version-compatibility)
+Yes, it is. But you need to read this: [Broker version compatibility](https://github.com/confluentinc/librdkafka/blob/master/INTRODUCTION.md#broker-version-compatibility)
 
 
 ### Is the library thread-safe?
@@ -23,19 +23,19 @@ The C++ interface may lag behind the C interface functionally (but usually not b
 
 ### What version should I use?
 
-For production use: use latest official [release](https://github.com/edenhill/librdkafka/releases)
+For production use: use latest official [release](https://github.com/confluentinc/librdkafka/releases)
 
 For testing and development use: use latest master branch
 
 
 ### How do I properly terminate my Producer or Consumer without losing messages?
 
-This is covered in [Proper termination sequence](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#termination)
+This is covered in [Proper termination sequence](https://github.com/confluentinc/librdkafka/blob/master/INTRODUCTION.md#termination)
 
 
 ### Can librdkafka create, modify or delete topics?
 
-Yes, the [Admin API](https://github.com/edenhill/librdkafka/blob/9b3fce7b882b43302fb983d0e0e555225e672f92/src/rdkafka.h#L4928) allows you to create and delete topics, create partitions, get and alter configuration for topics, brokers, and other cluster resources.
+Yes, the [Admin API](https://github.com/confluentinc/librdkafka/blob/9b3fce7b882b43302fb983d0e0e555225e672f92/src/rdkafka.h#L4928) allows you to create and delete topics, create partitions, get and alter configuration for topics, brokers, and other cluster resources.
 
 librdkafka also supports the deprecated automatic topic creation, which needs to be enabled with `auto.create.topics.enable=true` on the **broker**.
 
@@ -66,7 +66,7 @@ If the remote peer, typically the broker (but could also be an active TCP gatewa
 
 There are a number of possible reasons, in order of how common they are:
  * Broker's idle connection reaper closes the connection due to inactivity. This is controlled by the **broker** configuration property `connections.max.idle.ms` and defaults to 10 minutes. This is by far the most common reason for spontaneous disconnects.
- * The client sent an unsupported protocol request; see [Broker version compatibility](https://github.com/edenhill/librdkafka/blob/master/INTRODUCTION.md#broker-version-compatibility). This is considered a configuration error on the client. The broker should log an exception explaining why the connection was closed, see the broker logs.
+ * The client sent an unsupported protocol request; see [Broker version compatibility](https://github.com/confluentinc/librdkafka/blob/master/INTRODUCTION.md#broker-version-compatibility). This is considered a configuration error on the client. The broker should log an exception explaining why the connection was closed, see the broker logs.
  * The client sent a malformed protocol request; this is an indication of a bug in the client. The broker should log an exception explaining why the connection was closed, see the broker logs.
  * The broker is in an invalid state. The broker should log an exception explaining why the connection was closed, see the broker logs.
  * TCP gateway/load-balancer/firewall session timeout. Try enabling TCP keep-alives on the client by setting `socket.keepalive.enable=true`.
@@ -85,7 +85,7 @@ To limit the address families the clients connects to, set the `broker.address.f
 
 ### I want to get an event when brokers come up and down
 
-This is a somewhat common ask (see https://github.com/edenhill/librdkafka/issues/137).
+This is a somewhat common ask (see https://github.com/confluentinc/librdkafka/issues/137).
 
 The problem is that it might actually be a disservice to the user:
 librdkafka aims to abstract all the state details of interacting with Kafka, providing
@@ -264,7 +264,7 @@ That is probably the reason why you are seeing an **increase** in memory usage w
 
 The default settings of librdkafka is optimized for the normal stream case and will aggressively prefetch messages, but if your application is pausing, seeking or processing messages slowly that pre-fetch buffer is not of much use and should be decreased. For this purpose, try adjusting `queued.min.messages` and `fetch.message.max.bytes` downwards.
 
-You may also enable [statistics](https://github.com/edenhill/librdkafka/wiki/Statistics) and monitoring the partition's `fetchq` metric.
+You may also enable [statistics](https://github.com/confluentinc/librdkafka/wiki/Statistics) and monitoring the partition's `fetchq` metric.
 
 
 ### How are partitions fetched?
@@ -281,7 +281,7 @@ The broker will add messages to the Fetch response in the order the partitions w
 To provide fairness the order in which the partitions are added to the Fetch request is round-robin.
 As the client parses the Fetch response the messages are appended to the partition queues (or forwarded-to global queue, see above) in the order they were returned from the broker, this means that all messages for partition A are appended, then partition B, then partition C, and so on.
 
-The per-partition fetch decision logic can be seen in detail in [rd_kafka_toppar_fetch_decide()](https://github.com/edenhill/librdkafka/blob/master/src/rdkafka_partition.c#L1952).
+The per-partition fetch decision logic can be seen in detail in [rd_kafka_toppar_fetch_decide()](https://github.com/confluentinc/librdkafka/blob/master/src/rdkafka_partition.c#L1952).
 
 ### What are partition queues? And why are some partitions slower than others?
 
