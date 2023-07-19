@@ -66,4 +66,4 @@ no definition of ordering between topic+partitions.
 
 
 ## Documentation
-See https://github.com/edenhill/librdkafka/blob/master/src/rdkafka.h for interface documentation.
+See https://github.com/confluentinc/librdkafka/blob/master/src/rdkafka.h for interface documentation.
