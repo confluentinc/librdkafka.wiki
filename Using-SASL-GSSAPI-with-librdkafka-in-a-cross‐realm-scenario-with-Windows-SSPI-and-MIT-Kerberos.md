@@ -135,6 +135,8 @@ The .NET client uses the prebuilt binaries in `librdkafka.redist` as it uses `SS
 
 `libsasl2` isn't included in prebuilt binaries for Linux because it dynamically loads other plugins that need to call its functions and it cannot be done from the already dynamically loaded shared library without adding the `RTLD_GLOBAL` flag to `dlopen`. The simplest and most secure way of using libsasl2 on Linux is to install librdkafka with the provided Debian or Red Hat Linux packages and dynamically link it.
 
+Here are the steps for Windows:
+
  - Create new Active Directory user `TESTWINDOWDOMAIN\kafka_client`
    - `New-ADUser -Name "kafka_client" -SamAccountName "kafka_client" -UserPrincipalName "kafka_client@TESTWINDOMAIN.COM" -AccountPassword (ConvertTo-SecureString "Example@!" -AsPlainText -Force) -Enabled $true`
  - Add it to the `Administrators` group to allow to login locally (only for this example):
