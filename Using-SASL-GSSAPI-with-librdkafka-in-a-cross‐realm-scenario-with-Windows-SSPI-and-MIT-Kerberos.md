@@ -131,6 +131,8 @@ Replace the `example` password.
 
 This is the final part. We now start a .NET producer on Windows using the logged in user and authenticating to Kafka using MIT Kerberos.
 The .NET client uses the prebuilt binaries in `librdkafka.redist` as it uses `SSPI` and doesn't need `libsasl2` that is only for Linux.
+
+
 `libsasl2` isn't included in prebuilt binaries for Linux because it dynamically loads other plugins that need to call its functions and it cannot be done from the already dynamically loaded shared library without adding the `RTLD_GLOBAL` flag to `dlopen`. The simplest and most secure way of using libsasl2 on Linux is to install librdkafka with the provided Debian or Red Hat Linux packages and dynamically link it.
 
  - Create new Active Directory user `TESTWINDOWDOMAIN\kafka_client`
