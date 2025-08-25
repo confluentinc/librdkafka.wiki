@@ -132,7 +132,7 @@ Replace the `example` password.
 This is the final part. We now start a .NET producer on Windows using logged in user and authenticating to Kafka using MIT Kerberos.
 
  - Create new Active Directory user `TESTWINDOWDOMAIN\kafka_producer`
-   - `New-ADUser ` -Name "kafka_producer" -SamAccountName "kafka_producer" -UserPrincipalName "kafka_producer@TESTWINDOMAIN.COM" -AccountPassword (ConvertTo-SecureString "Example@!" -AsPlainText -Force) -Enabled $true`
+   - `New-ADUser -Name "kafka_producer" -SamAccountName "kafka_producer" -UserPrincipalName "kafka_producer@TESTWINDOMAIN.COM" -AccountPassword (ConvertTo-SecureString "Example@!" -AsPlainText -Force) -Enabled $true`
  - Add it to the `Administrators` group to allow to login locally (only for this example):
    - `Add-ADGroupMember -Identity "Administrators" -Members "kafka_producer"`
  - Start a new shell with user `TESTWINDOMAIN\kafka_producer`
