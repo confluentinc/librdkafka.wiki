@@ -1,5 +1,5 @@
 In this tutorial we'll see how to set up SASL/GSSAPI in a cross-realm scenario with Windows Active Directory and MIT Kerberos.
-On Windows librdkafka uses SSPI to automatically authenticate with current user. If cross-realm trust is set up Windows users can be directly authenticated as Kafka principals.
+On Windows librdkafka uses SSPI to automatically authenticate with current user. If cross-realm trust is set up, Windows users can directly authenticate as Kafka principals.
 
 # Requirements
 
@@ -14,10 +14,10 @@ Everything will be set up on a Windows Server instance, by using WSL2 for runnin
  - Install it
  - After installation: "Promote this server to domain controller"
  - Add a new forest with name `testwindomain.com` (NetBIOS name: `TESTWINDOMAIN`)
- - Finish configuration and restart
+ - Finish the configuration and restart
  - To login now you've to use `TESTWINDOMAIN\<admin_user>`
 
-## Install the required dependencies through WinGet
+## Install the required dependencies through _WinGet_
  - `winget.exe install Microsoft.DotNet.SDK.8`
  - `winget.exe install Git.SDK`
 
@@ -50,7 +50,7 @@ TESTKAFKADOMAIN.COM = {
  - Restart the servers:
    - `systemctl restart krb5-admin-server`
    - `systemctl restart krb5-kdc`
- - Create the principal for Kafka brokers and add a keytab for it:
+ - Create the principal for Kafka brokers and add a keytab for it
    - `mkdir /etc/security/keytabs`
    - `kadmin.local addprinc -randkey kafka/kafka.testkafkadomain.com`
    - `kadmin.local ktadd -k /etc/security/keytabs/kafka.testkafkadomain.com.keytab kafka/kafka.testkafkadomain.com`
@@ -70,7 +70,7 @@ sasl.kerberos.principal.to.local.rules=RULE:[1:$1@$0](.*)s/(.*)@(.*)/$1_$2/,RULE
 authorizer.class.name=org.apache.kafka.metadata.authorizer.StandardAuthorizer
 super.users=User:kafka_TESTKAFKADOMAIN.COM
 ```
- - The rules are respectively for `primary@REALM` and `primary/instance@REALM`, they strip the instance and replace `@` with `_` as it's not a valid character for Kafka principals. This allows to keep users coming from separate realm as different Kafka principals. The super user is an example of the result of this transformation.
+ - The rules are respectively for `primary@REALM` and `primary/instance@REALM`, they strip the instance if present and replace `@` with `_` as it's not a valid character for Kafka principals. This allows to keep users coming from separate realm as different Kafka principals. The super user is an example of the result of this transformation.
  - Change `log.dirs` to `<home_directory>/kafka_2.13-4.0.0/log-dirs`
  - Change `inter.broker.listener.name` to `SASL_PLAINTEXT`
  - Change `CONTROLLER` security protocol map to `SASL_PLAINTEXT` in `listener.security.protocol.map`
@@ -129,7 +129,7 @@ Replace the `example` password.
 
 ## Create a Producer on Windows
 
-This is the final part. We now start a .NET producer on Windows using logged in user and authenticating to Kafka using MIT Kerberos.
+This is the final part. We now start a .NET producer on Windows using the logged in user and authenticating to Kafka using MIT Kerberos.
 
  - Create new Active Directory user `TESTWINDOWDOMAIN\kafka_producer`
    - `New-ADUser -Name "kafka_producer" -SamAccountName "kafka_producer" -UserPrincipalName "kafka_producer@TESTWINDOMAIN.COM" -AccountPassword (ConvertTo-SecureString "Example@!" -AsPlainText -Force) -Enabled $true`
@@ -143,5 +143,5 @@ This is the final part. We now start a .NET producer on Windows using logged in 
    - `cd %USERPROFILE%\confluent-kafka-dotnet\examples\Producer`
  - Edit `Program.cs` and change the config to:
    - `var config = new ProducerConfig { BootstrapServers = brokerList, SecurityProtocol = SecurityProtocol.SaslPlaintext, SaslMechanism = SaslMechanism.Gssapi };`
- - Start the Producer
+ - Start the Producer and you can produce some messages
    - `dotnet run kafka.testkafkadomain.com:9094 test1`
