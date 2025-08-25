@@ -138,7 +138,7 @@ The .NET client uses the prebuilt binaries in `librdkafka.redist` as it uses `SS
 Here are the steps for Windows:
 
  - Create new Active Directory user `TESTWINDOWDOMAIN\kafka_client`
-   - `New-ADUser -Name "kafka_client" -SamAccountName "kafka_client" -UserPrincipalName "kafka_client@TESTWINDOMAIN.COM" -AccountPassword (ConvertTo-SecureString "Example@!" -AsPlainText -Force) -Enabled $true`
+   - `New-ADUser -Name "kafka_client" -SamAccountName "kafka_client" -UserPrincipalName "kafka_client@TESTWINDOMAIN.COM" -AccountPassword (ConvertTo-SecureString "SecurePassword@!" -AsPlainText -Force) -Enabled $true`
  - Add it to the `Administrators` group to allow to login locally (only for this example):
    - `Add-ADGroupMember -Identity "Administrators" -Members "kafka_client"`
  - Start a new shell with user `TESTWINDOMAIN\kafka_client`
