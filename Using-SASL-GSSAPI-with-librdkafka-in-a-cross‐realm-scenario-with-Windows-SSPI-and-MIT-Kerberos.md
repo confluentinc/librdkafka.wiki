@@ -111,7 +111,7 @@ sasl.jaas.config=com.sun.security.auth.module.Krb5LoginModule required \
 ```
 - Allow the Windows producer to produce to Kafka topic `test1`
 ```
-bin/kafka-acls.sh --bootstrap-server kafka.testkafkadomain.com:9094 --command-config command.properties --add --allow-principal "User:kafka_producer_TESTWINDOMAIN.COM" --topic test1 --resource-pattern-type LITERAL --operation Write
+bin/kafka-acls.sh --bootstrap-server kafka.testkafkadomain.com:9094 --command-config command.properties --add --allow-principal "User:kafka_client_TESTWINDOMAIN.COM" --topic test1 --resource-pattern-type LITERAL --operation Write
 ```
 
 ## Establish mutual trust
@@ -127,16 +127,16 @@ Replace the `example` password.
   - On Windows add the mapping for hostnames like `.testkafkadomain.com` to the `TESTKAFKADOMAIN.COM` realm
     - `ksetup /addhosttorealmmap .testkafkadomain.com TESTKAFKADOMAIN.COM`
 
-## Create a Producer on Windows
+# Create a Producer on Windows
 
 This is the final part. We now start a .NET producer on Windows using the logged in user and authenticating to Kafka using MIT Kerberos.
 
- - Create new Active Directory user `TESTWINDOWDOMAIN\kafka_producer`
-   - `New-ADUser -Name "kafka_producer" -SamAccountName "kafka_producer" -UserPrincipalName "kafka_producer@TESTWINDOMAIN.COM" -AccountPassword (ConvertTo-SecureString "Example@!" -AsPlainText -Force) -Enabled $true`
+ - Create new Active Directory user `TESTWINDOWDOMAIN\kafka_client`
+   - `New-ADUser -Name "kafka_client" -SamAccountName "kafka_client" -UserPrincipalName "kafka_client@TESTWINDOMAIN.COM" -AccountPassword (ConvertTo-SecureString "Example@!" -AsPlainText -Force) -Enabled $true`
  - Add it to the `Administrators` group to allow to login locally (only for this example):
-   - `Add-ADGroupMember -Identity "Administrators" -Members "kafka_producer"`
- - Start a new shell with user `TESTWINDOMAIN\kafka_producer`
-   - `runas /user:TESTWINDOMAIN\kafka_producer cmd`
+   - `Add-ADGroupMember -Identity "Administrators" -Members "kafka_client"`
+ - Start a new shell with user `TESTWINDOMAIN\kafka_client`
+   - `runas /user:TESTWINDOMAIN\kafka_client cmd`
  - Clone `confluent-kafka-dotnet`
    - `cd %USERPROFILE% && C:\git-sdk-64\cmd\git.exe clone https://github.com/confluentinc/confluent-kafka-dotnet.git`
  - Go to the `Producer` example
@@ -145,3 +145,6 @@ This is the final part. We now start a .NET producer on Windows using the logged
    - `var config = new ProducerConfig { BootstrapServers = brokerList, SecurityProtocol = SecurityProtocol.SaslPlaintext, SaslMechanism = SaslMechanism.Gssapi };`
  - Start the Producer and you can produce some messages
    - `dotnet run kafka.testkafkadomain.com:9094 test1`
+ - You've now setup cross-realm trust between the two realms. If you want to try a consumer too you can these additional ACLs and use the `Consumer` example after editing its configuration.
+   - `bin/kafka-acls.sh --bootstrap-server kafka.testkafkadomain.com:9094 --command-config command.properties --add --allow-principal "User:kafka_client_TESTWINDOMAIN.COM" --topic test1 --resource-pattern-type LITERAL --operation Write`
+   - `bin/kafka-acls.sh --bootstrap-server kafka.testkafkadomain.com:9094 --command-config command.properties --add --allow-principal "User:kafka_client_TESTWINDOMAIN.COM" --group csharp-consumer --resource-pattern-type LITERAL --operation All`
