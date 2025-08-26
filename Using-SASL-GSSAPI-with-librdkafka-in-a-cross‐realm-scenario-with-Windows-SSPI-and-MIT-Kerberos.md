@@ -151,6 +151,6 @@ Here are the steps for Windows:
    - `var config = new ProducerConfig { BootstrapServers = brokerList, SecurityProtocol = SecurityProtocol.SaslPlaintext, SaslMechanism = SaslMechanism.Gssapi };`
  - Start the Producer and you can produce some messages
    - `dotnet run kafka.testkafkadomain.com:9094 test1`
- - You've now setup cross-realm trust between the two realms. If you want to try a consumer too you can these additional ACLs and use the `Consumer` example after editing its configuration.
+ - You've now set up cross-realm trust between the two realms. If you want to try a consumer too you can these additional ACLs and use the `Consumer` example after editing its configuration.
    - `bin/kafka-acls.sh --bootstrap-server kafka.testkafkadomain.com:9094 --command-config command.properties --add --allow-principal "User:kafka_client_TESTWINDOMAIN.COM" --topic test1 --resource-pattern-type LITERAL --operation Write`
    - `bin/kafka-acls.sh --bootstrap-server kafka.testkafkadomain.com:9094 --command-config command.properties --add --allow-principal "User:kafka_client_TESTWINDOMAIN.COM" --group csharp-consumer --resource-pattern-type LITERAL --operation All`
